@@ -34,4 +34,4 @@ demo:
 check: test-c
 	node --test tests/*.test.js
 	$(PYTHON) -m unittest discover -v
-	$(PYTHON) history_store.py verify
+	$(PYTHON) -m lab.history_store verify

@@ -10,12 +10,12 @@ import tempfile
 
 import numpy as np
 
-from arena import HOME, arena, start
-from benchmarks import ANGLES
-from check_recovery import EXTRA, MIDPOINTS
-from history_store import search
-from policy import SOURCE
-from tune_recovery import SHIM, build
+from lab.arena import HOME, arena, start
+from lab.benchmarks import ANGLES
+from lab.check_recovery import EXTRA, MIDPOINTS
+from lab.history_store import search
+from lab.policy import SOURCE
+from lab.tune_recovery import SHIM, build
 
 # Same frame layout as benchmarks.evaluate, with additional double precision
 # diagnostics after each frame that never enter the policy.

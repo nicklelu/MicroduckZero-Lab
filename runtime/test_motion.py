@@ -16,8 +16,8 @@ import mujoco as mj
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sim import model, reset
-from policy import Zero
+from lab.sim import model, reset
+from lab.policy import Zero
 
 ACTIONS = ("bow","happy-hop","flamingo","mad-spin","moonwalk","running","sprint",
            "walk","squat","kick-left","kick-right")

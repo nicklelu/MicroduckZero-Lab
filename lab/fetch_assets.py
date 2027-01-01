@@ -2,11 +2,11 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
-from pathlib import Path
 import subprocess
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parent
+from lab import ROOT
+
 MODEL = ROOT / "model"
 REVISION = "1e79c29c97d8b38aee9eefde77a545860ba7658e"
 MESHES = f"https://raw.githubusercontent.com/pollen-robotics/microduck_rl/{REVISION}/src/mjlab_microduck/robot/microduck/assets"

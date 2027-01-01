@@ -3,8 +3,9 @@ from functools import lru_cache
 
 import numpy as np
 
-from arena import HOME
-from policy import JOINTS, ROOT
+from lab.arena import HOME
+from lab import ROOT
+from lab.policy import JOINTS
 
 
 @lru_cache(maxsize=10)

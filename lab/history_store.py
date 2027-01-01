@@ -15,7 +15,8 @@ import tempfile
 import uuid
 import zipfile
 
-ROOT = Path(__file__).resolve().parent
+from lab import LAB_DIR, ROOT
+
 LIVE = ROOT / "runs"
 STORE = ROOT / "training_history"
 KINDS = ("status", "behaviors", "rounds")
@@ -83,13 +84,16 @@ def receipt(folder):
 
 def sources(store):
     patterns = ("components/microduck_zero/*.[ch]", "model/*.xml", "model/assets.sha256",
-                "requirements*.txt", "gait_rounds.json", "TUNING.md", "CAPABILITIES.md",
+                "lab/requirements*.txt", "gait_rounds.json", "TUNING.md", "CAPABILITIES.md",
                 "web/coverage.js", "web/catalog.js")
     files = [p for pattern in patterns for p in ROOT.glob(pattern)]
-    files += [ROOT / (name + ".py") for name in (
-        "arena", "baseline", "benchmarks", "routine_metrics", "check_routines", "tune_routines", "behavior", "experiments", "fetch_assets",
-        "history_store", "policy", "reference", "rounds", "sim", "voice", "check_recovery", "tune_recovery", "tune_retry", "tune_supine", "tune_extension", "check_drive")]
-    return {str(p.relative_to(ROOT)): put(store, p.read_bytes()) for p in sorted(files) if p.is_file()}
+    # Only capture the known lab sources. Keep unrelated local scripts out of public batches.
+    files += [LAB_DIR / (name + ".py") for name in (
+        "__init__", "arena", "baseline", "behavior", "benchmarks", "check_drive", "check_duckvoice",
+        "check_recovery", "check_routines", "drive", "duckvoice_host", "experiments", "fetch_assets",
+        "history_store", "policy", "reference", "rounds", "routine_metrics", "sim", "tune_extension",
+        "tune_recovery", "tune_retry", "tune_routines", "tune_supine", "voice", "watch")]
+    return {p.relative_to(ROOT).as_posix(): put(store, p.read_bytes()) for p in sorted(files) if p.is_file()}
 
 
 def trials(kind, report):

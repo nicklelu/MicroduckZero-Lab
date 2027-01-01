@@ -8,12 +8,12 @@ Bug reports, clearer owner instructions, motion experiments, voice improvements 
 
 ## Platforms and performance
 
-Run `make check PYTHON=.venv/bin/python CC=clang` on either platform for the complete suite. It keeps the same gait targets everywhere. CI uses macOS ARM64 for those full reference checks. Its Ubuntu job tests a first launch without installed Python packages, verifies the archive, builds the C99 core, runs browser tests and exercises the controller, full-body tasks and voice in `tests/`. The Linux job does not certify the gait targets in `test_experiments.py`.
+Run `make check PYTHON=.venv/bin/python CC=clang` on either platform for the complete suite. It keeps the same gait targets everywhere. CI uses macOS ARM64 for those full reference checks. Its Ubuntu job tests a first launch without installed Python packages, verifies the archive, builds the C99 core, runs browser tests and exercises the controller, full-body tasks and voice in `tests/`. The Linux job does not certify the gait targets in `lab/test_experiments.py`.
 
 To reproduce the [Ubuntu 24.04 x86-64 gait results](https://github.com/nicklelu/MicroduckZero-Lab/actions/runs/53128864971), run the following after setup.
 
 ```sh
-CC=clang .venv/bin/python -m unittest -v test_experiments
+CC=clang .venv/bin/python -m unittest -v lab.test_experiments
 ```
 
 The initial Ubuntu run failed sprint pushes at 3.60 s (sideL) and 3.62 s (sideR), walking pushes at 8.30 s (back) and 8.14 s (sideR), and the unperturbed walking yaw target. The exact cause of the divergence is open. Report your OS, architecture, Python, MuJoCo, NumPy and compiler versions with repeat measurements. Keep the original thresholds and saved trials intact.

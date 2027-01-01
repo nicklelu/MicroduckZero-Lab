@@ -1,6 +1,6 @@
 """Optional reference only. No ONNX import in the Zero controller."""
 import numpy as np
-from policy import JOINTS
+from lab.policy import JOINTS
 
 
 class Alpha:

@@ -9,10 +9,10 @@ import subprocess
 import sys
 import tempfile
 
-from benchmarks import evaluate
-from history_store import search
-from policy import SOURCE
-from routine_metrics import ROUTINES
+from lab.benchmarks import evaluate
+from lab.history_store import search
+from lab.policy import SOURCE
+from lab.routine_metrics import ROUTINES
 
 
 def variants(**ranges):

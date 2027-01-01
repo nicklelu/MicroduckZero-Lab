@@ -1,6 +1,6 @@
 """Motion signatures from actual 50 Hz full-body simulation samples."""
 import numpy as np
-from sim import HZ
+from lab.sim import HZ
 
 # Command duration plus a settling window. Spin uses signed direction,
 # other entries use a short horizontal disturbance in newtons.

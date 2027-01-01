@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-import tune_supine as sim
-from history_store import search
+from lab import tune_supine as sim
+from lab.history_store import search
 
 
 def residual(raw, x, config):

@@ -9,10 +9,10 @@ import tempfile
 import unittest
 import numpy as np
 
-import duckvoice_host
-import watch
-import history_store as history
-from check_duckvoice import DEMO, archive, archive_songs, inspect_wav
+from lab import duckvoice_host
+from lab import watch
+from lab import history_store as history
+from lab.check_duckvoice import DEMO, archive, archive_songs, inspect_wav
 
 
 def written_notes(section, tonic):

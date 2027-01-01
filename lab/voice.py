@@ -5,7 +5,7 @@ import wave
 
 import numpy as np
 
-from policy import _library
+from lab.policy import _library
 
 
 class Voice(ct.Structure):

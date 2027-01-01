@@ -11,9 +11,9 @@ import tarfile
 import webbrowser
 from urllib.parse import urlsplit
 
-import fetch_assets
-import history_store as history
-from watch import Lab, ROOT, STATIC, THREE, Viewer
+from lab import ROOT, fetch_assets
+from lab import history_store as history
+from lab.watch import Lab, STATIC, THREE, Viewer
 
 # Explicit releases keep the first screen stable as new experiments accumulate.
 DEMO = {
@@ -94,7 +94,7 @@ class Replay(Viewer):
 
     def do_POST(self):
         if self.path != "/duckvoice/speak":
-            return self.send_error(405, "Recorded demo. Use watch.py for new simulations.")
+            return self.send_error(405, "Recorded demo. Run python -m lab.watch for new simulations.")
         return super().do_POST()
 
 

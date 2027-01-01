@@ -8,14 +8,14 @@ from io import BytesIO
 
 import numpy as np
 
-from arena import HOME, MODEL, arena
-from behavior import Behavior
-from benchmarks import CASES, evaluate, metrics, request
-from check_recovery import EXTRA, MIDPOINTS
-from drive import simulate
-from reference import Reference
-from routine_metrics import ROUTINES
-from voice import chorus
+from lab.arena import HOME, MODEL, arena
+from lab.behavior import Behavior
+from lab.benchmarks import CASES, evaluate, metrics, request
+from lab.check_recovery import EXTRA, MIDPOINTS
+from lab.drive import simulate
+from lab.reference import Reference
+from lab.routine_metrics import ROUTINES
+from lab.voice import chorus
 
 
 class StreamTests(unittest.TestCase):
@@ -82,7 +82,7 @@ class StreamTests(unittest.TestCase):
         self.assertNotIn("attempts", metrics("back",0.,log,[],[]))
 
     def test_velstand_receives_signed_lateral_commands_until_release(self):
-        with patch("reference.session") as lookup:
+        with patch("lab.reference.session") as lookup:
             network, scale = unittest.mock.Mock(), .5
             network.run.return_value = [np.zeros((1,14))]
             lookup.return_value = network, scale
@@ -141,7 +141,7 @@ class StreamTests(unittest.TestCase):
                 simulate(samples)
 
 
-@unittest.skipUnless((MODEL/"assets/tire.stl").is_file(), "fetch_assets.py --behaviors required")
+@unittest.skipUnless((MODEL/"assets/tire.stl").is_file(), "python -m lab.fetch_assets --behaviors required")
 class FullBodyTests(unittest.TestCase):
     def test_glide_recovers_from_forward_push_at_intermediate_phase(self):
         # The first faster glide (S29) tipped over backwards at this phase,
@@ -220,7 +220,7 @@ class FullBodyTests(unittest.TestCase):
         self.assertLess(np.mean(times), 1.)
 
     def test_late_phase_optimizer_replays_match_public_command_stream(self):
-        import tune_supine as search
+        from lab import tune_supine as search
         with tempfile.TemporaryDirectory() as folder:
             x = search.prepare(folder, adjust="settle")
             _, results, raw = search.evaluate((x, (-.0875, .1375), 100, False))

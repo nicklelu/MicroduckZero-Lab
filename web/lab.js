@@ -262,7 +262,7 @@ export function mountLab(load, root, preview, readClip) {
   async function refresh() {
     try {
       const res = await fetch(root+'/behaviors.json')
-      if (!res.ok) throw Error('请用 watch.py --behaviors 启动动作实验。')
+      if (!res.ok) throw Error('请用 python -m lab.watch --behaviors 启动动作实验。')
       const next = await res.json()
       if (next.error) throw Error(next.error)
       const token = [next.version,next.rows.length,next.active].join('-')

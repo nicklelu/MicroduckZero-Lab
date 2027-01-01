@@ -1,17 +1,17 @@
 """Re-run the saved winner of each search round, retaining failures too."""
 import argparse
-from history_store import recording
 import hashlib
 import json
-from pathlib import Path
 
 import mujoco
 
-from experiments import CASES, RUNS, SPRINT_PUSH_TIME, record_trial, save
-from policy import Gait, ROOT, SOURCE, default_gait
-from sim import HZ, MODEL, model
+from lab import LAB_DIR, ROOT
+from lab.experiments import CASES, RUNS, SPRINT_PUSH_TIME, record_trial, save
+from lab.history_store import recording
+from lab.policy import Gait, SOURCE, default_gait
+from lab.sim import HZ, MODEL, model
 
-ARCHIVE = Path(__file__).with_name("gait_rounds.json")
+ARCHIVE = ROOT / "gait_rounds.json"
 SPRINT_BASELINE = 203
 PUSH_DIRECTIONS = ("forward", "back", "sideL", "sideR")
 PUSH_TICKS = 14  # Fixed benchmark, even if a later gait has a different frequency.
@@ -66,8 +66,8 @@ def rebuild(directory=RUNS, force=False, pushes=False):
     with recording(directory, "rounds", state, force=force, pushes=pushes, publish=publish) as ledger:
         # Old metrics and trajectories must not survive simulation code changes.
         digest = hashlib.sha256(mujoco.__version__.encode())
-        for source in (SOURCE / "zero.c", SOURCE / "zero.h", ROOT / "policy.py", ROOT / "sim.py",
-                       ROOT / "experiments.py", MODEL / "scene_walk.xml", MODEL / "robot_walk.xml"):
+        for source in (SOURCE / "zero.c", SOURCE / "zero.h", LAB_DIR / "policy.py",
+                       LAB_DIR / "sim.py", LAB_DIR / "experiments.py", MODEL / "scene_walk.xml", MODEL / "robot_walk.xml"):
             digest.update(source.read_bytes())
         state["version"] = digest.hexdigest()
         cached = json.loads(path.read_text()) if path.is_file() and not force else {}

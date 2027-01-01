@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import tempfile
 
-from history_store import Ledger, STORE
+from lab.history_store import Ledger, STORE
 
 EXTRA = (-.025, .025, -.075, .075, -.125, .125, -.15, .15)
 
@@ -12,7 +12,7 @@ MIDPOINTS = tuple(i / 80 for i in range(-11, 12, 2))
 
 
 def check(title, actions, *, extended=False, probe=None, store=STORE):
-    from benchmarks import ANGLES, CASES, REPEATS, repeat_group
+    from lab.benchmarks import ANGLES, CASES, REPEATS, repeat_group
     angles = probe if probe is not None else EXTRA if extended else ANGLES
     ledger = Ledger("behaviors", store=store, title=title, options={"angles": angles, "actions": actions,
                     "extended": extended, "official": True, "repeats": REPEATS})
@@ -49,6 +49,6 @@ if __name__ == "__main__":
     options.add_argument("--midpoints", action="store_true")
     options.add_argument("--all-angles", action="store_true")
     args = parser.parse_args()
-    from benchmarks import ANGLES
+    from lab.benchmarks import ANGLES
     probe = ANGLES + EXTRA + MIDPOINTS if args.all_angles else MIDPOINTS if args.midpoints else None
     check(args.title, args.actions, extended=args.extended, probe=probe)

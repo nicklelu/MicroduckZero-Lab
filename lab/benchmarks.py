@@ -1,7 +1,7 @@
 """Scenario sweeps with the same initial state, deadline and scoring for both controllers."""
 import argparse
 from collections import deque
-from history_store import recording, store_for
+from lab.history_store import recording, store_for
 from dataclasses import dataclass
 import json
 import math
@@ -10,12 +10,12 @@ import time
 import mujoco as mj
 import numpy as np
 
-from arena import HOME, arena, start
-from behavior import Behavior
-from experiments import RUNS, save
-from sim import HZ
-from routine_metrics import ROUTINES, signature
-from voice import chorus
+from lab.arena import HOME, arena, start
+from lab.behavior import Behavior
+from lab.experiments import RUNS, save
+from lab.sim import HZ
+from lab.routine_metrics import ROUTINES, signature
+from lab.voice import chorus
 
 
 @dataclass(frozen=True)
@@ -97,7 +97,7 @@ def evaluate(name, value, reference=False, replay=None, *, ledger=None, delay_ti
         d.qpos[-7] += value
         mj.mj_forward(m, d)
     if reference:
-        from reference import Reference
+        from lab.reference import Reference
         policy = Reference(case.policy)
     else:
         policy = Behavior(HOME, wheels, library=library)
@@ -302,7 +302,7 @@ def batch(alpha=False, directory=RUNS, *, extended=False):
             report["rows"].append(row)
             publish()
         if extended:
-            from check_recovery import MIDPOINTS, check
+            from lab.check_recovery import MIDPOINTS, check
             store = store_for(directory)
             additional = check("起身复测 · 额外八档初姿", RECOVERY, extended=True, store=store)
             report["recoveryArchive"] = additional["archiveId"]

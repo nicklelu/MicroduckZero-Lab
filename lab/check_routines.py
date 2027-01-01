@@ -3,9 +3,9 @@ import argparse
 from pathlib import Path
 import tempfile
 
-from benchmarks import CASES, REPEATS, evaluate, repeat_group
-from history_store import Ledger, search
-from routine_metrics import ROUTINES
+from lab.benchmarks import CASES, REPEATS, evaluate, repeat_group
+from lab.history_store import Ledger, search
+from lab.routine_metrics import ROUTINES
 
 
 def screen(title, hypothesis, names, full=False):

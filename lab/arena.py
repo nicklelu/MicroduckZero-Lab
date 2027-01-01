@@ -5,8 +5,8 @@ from xml.etree import ElementTree as ET
 import mujoco as mj
 import numpy as np
 
-from sim import MODEL
-from policy import JOINTS
+from lab.sim import MODEL
+from lab.policy import JOINTS
 
 
 def add_gripper(root):

@@ -4,8 +4,8 @@ import math
 import mujoco as mj
 import numpy as np
 
-from arena import HOME, arena, start
-from behavior import Behavior
+from lab.arena import HOME, arena, start
+from lab.behavior import Behavior
 
 
 def simulate(samples):

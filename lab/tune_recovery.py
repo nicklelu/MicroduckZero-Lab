@@ -13,10 +13,10 @@ import tempfile
 import mujoco as mj
 import numpy as np
 
-from arena import HOME, arena, start
-from benchmarks import ANGLES
-from history_store import search
-from policy import SOURCE
+from lab.arena import HOME, arena, start
+from lab.benchmarks import ANGLES
+from lab.history_store import search
+from lab.policy import SOURCE
 
 NAMES = {"back": "back_up", "front": "prone_up", "wheel": "wheel_up"}
 TITLES = {"back": "仰卧", "front": "俯卧", "wheel": "轮上仰卧"}

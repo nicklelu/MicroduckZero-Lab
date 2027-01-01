@@ -7,7 +7,8 @@ import struct
 import subprocess
 import wave
 
-from history_store import ROOT, STORE, search
+from lab import ROOT
+from lab.history_store import STORE, search
 
 DEMO = ROOT / "web" / "duckvoice"
 MOODS = ("excited", "curious", "sad", "sleepy")

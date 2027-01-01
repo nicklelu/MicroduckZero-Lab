@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import benchmarks
-import history_store as history
+from lab import benchmarks
+from lab import history_store as history
 
 
 class HistoryTests(unittest.TestCase):
@@ -15,6 +15,17 @@ class HistoryTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.live = Path(folder.name)
         self.store = history.store_for(self.live)
+
+    def test_new_batch_preserves_runnable_lab_sources_and_dependencies(self):
+        with history.search("snapshot", store=self.store) as batch:
+            pass
+        inputs = json.loads((batch.folder / "start.json").read_bytes())["inputs"]
+        for name in ("lab/__init__.py", "lab/experiments.py", "lab/rounds.py", "lab/policy.py",
+                     "lab/sim.py", "lab/requirements.txt", "lab/requirements-alpha.txt",
+                     "gait_rounds.json", "components/microduck_zero/zero.c"):
+            with self.subTest(name=name):
+                self.assertEqual(history.read_object(self.store, inputs[name]),
+                                 (history.ROOT / name).read_bytes())
 
     def test_migration_and_rerun_keep_old_results_and_replays(self):
         key = "demo-zero-balance-0"

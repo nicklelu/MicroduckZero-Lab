@@ -1,15 +1,13 @@
 """Replayable MuJoCo trials. Summary angles in degrees, sway in mm."""
 import argparse
-from history_store import recording
 import json
-from pathlib import Path
 import time
 
 import numpy as np
 
-from sim import HZ, model, run
+from lab.history_store import LIVE as RUNS, recording
+from lab.sim import HZ, model, run
 
-RUNS = Path(__file__).resolve().parent / "runs"
 # name, task, seconds, horizontal force (N)
 CASES = {
     "walk": ("直行 2 米", "walk", 70, (0, 0)),

@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import threading
 
-import history_store as history
+from lab import history_store as history
 
 # Pin reviewed manifests here. A new archive or a browser parameter must
 # never by itself be able to select arbitrary source code for compilation.

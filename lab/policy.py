@@ -10,13 +10,14 @@ import tempfile
 
 import numpy as np
 
+from lab import ROOT
+
 JOINTS = (
     'left_hip_yaw', 'left_hip_roll', 'left_hip_pitch', 'left_knee', 'left_ankle',
     'neck_pitch', 'head_pitch', 'head_yaw', 'head_roll',
     'right_hip_yaw', 'right_hip_roll', 'right_hip_pitch', 'right_knee', 'right_ankle',
 )
 MODES = ("stand", "squat", "walk", "left", "right", "initial", "sprint")
-ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "components" / "microduck_zero"
 JointVector = ct.c_double * len(JOINTS)
 Vector3 = ct.c_double * 3

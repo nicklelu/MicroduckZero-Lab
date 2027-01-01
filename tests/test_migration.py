@@ -4,10 +4,10 @@ import unittest
 
 import numpy as np
 
-from experiments import CASES
-from policy import Zero
-from rounds import profiles
-from sim import model, reset, run
+from lab.experiments import CASES
+from lab.policy import Zero
+from lab.rounds import profiles
+from lab.sim import model, reset, run
 from tests.python_reference import ReferenceTrial
 
 

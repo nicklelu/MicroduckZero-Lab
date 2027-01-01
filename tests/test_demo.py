@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import start
-import history_store as history
+from lab import history_store as history
 
 
 class DemoTests(unittest.TestCase):

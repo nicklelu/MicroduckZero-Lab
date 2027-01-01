@@ -112,17 +112,17 @@ For a live simulation, stop the recorded demo with Ctrl+C. On macOS or Linux, in
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r lab/requirements.txt
 npm ci --ignore-scripts
-.venv/bin/python fetch_assets.py --viewer --behaviors
-.venv/bin/python watch.py --behaviors
+.venv/bin/python -m lab.fetch_assets --viewer --behaviors
+.venv/bin/python -m lab.watch --behaviors
 ```
 
-Open the URL printed by `watch.py`, select **Motion replays** and wait for the first simulation to load. Choose **Record gamepad · 2.5 s**, hold **W** for one second and release it. The viewer plays back the simulated response. See [keyboard and gamepad controls](OWNERS.md#drive-with-a-keyboard-or-gamepad).
+Open the URL printed by `lab.watch`, select **Motion replays** and wait for the first simulation to load. Choose **Record gamepad · 2.5 s**, hold **W** for one second and release it. The viewer plays back the simulated response. See [keyboard and gamepad controls](OWNERS.md#drive-with-a-keyboard-or-gamepad).
 
 ## How it works
 
-- [C99 controller](components/microduck_zero/zero.h) and [behaviors](components/microduck_zero/behavior.h) produce joint targets at 50 Hz from sensor and pose inputs. The [host adapter](policy.py) calls that same code in CPU MuJoCo.
+- [C99 controller](components/microduck_zero/zero.h) and [behaviors](components/microduck_zero/behavior.h) produce joint targets at 50 Hz from sensor and pose inputs. The [simulation lab](lab/) calls that same code in CPU MuJoCo through its [Python adapter](lab/policy.py).
 - [DuckVoice Zero](components/microduck_zero/duckvoice.h) generates 24 kHz mono PCM with rules, an English pronunciation dictionary and a formant synthesizer. The public songbook includes three historical melodies and **Duck in Orbit**.
 - The [capability report](CAPABILITIES.md) compares seven capability families. Optional ONNX models serve only as comparison baselines. The replay demo includes their recorded results and needs no model weights.
 

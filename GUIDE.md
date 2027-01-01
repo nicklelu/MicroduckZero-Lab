@@ -19,7 +19,7 @@ Microduck Zero uses C99 for control and Python with CPU MuJoCo for simulation, o
 For new simulations, complete [simulation setup](#simulation-setup) first. If the optional comparison models and full-body assets are already installed, run the following command.
 
 ```sh
-.venv/bin/python watch.py --alpha --behaviors
+.venv/bin/python -m lab.watch --alpha --behaviors
 ```
 
 Open the [local lab](http://127.0.0.1:8765/?lang=en). The server listens only on the local machine. Press Ctrl+C to stop it. If complete results exist, the lab reads them at startup. **Run again** or `--rerun` starts a separate batch with the controller currently on disk.
@@ -43,7 +43,7 @@ The [capability report](CAPABILITIES.md) explains sources, model versions, simul
 3. Change tasks in the results list or the top menu on narrow screens. Each replay becomes available as soon as its trial finishes, while the others continue. Drag the model to orbit, scroll to zoom and drag the timeline to pause and seek. **Before push** starts 0.5 s before the force at 0.25× speed.
 4. The 3D player reads each rigid-body pose exported by MuJoCo. Switch the chart between body heading and roll, or foot reference heights. Foot contact comes from the sole collision meshes touching the ground, independently of the height plot.
 
-Selected parameter sets are appended in order to [gait_rounds.json](gait_rounds.json). With no active batch, run `.venv/bin/python rounds.py --force --pushes` to rebuild all replays. The rebuild saves new results and retains the original searches.
+Selected parameter sets are appended in order to [gait_rounds.json](gait_rounds.json). With no active batch, run `.venv/bin/python -m lab.rounds --force --pushes` to rebuild all replays. The rebuild saves new results and retains the original searches.
 
 ## DuckVoice Zero
 
@@ -69,7 +69,7 @@ For embedded use, compile `duckvoice.c` and link `libm`. Following [duckvoice.h]
 
 Output is signed 16-bit mono PCM at 24 kHz. A 240-sample block lasts 10 ms. The core allocates no heap memory. With the local Xtensa ESP32 toolchain, V16 used 7560 bytes for English state and 3544 bytes for fixed-phrase state, excluding the output buffer and stack. Board timing, speaker output and beak synchronization remain untested.
 
-After changing the timbre, run `make duckvoice-demo` to export the 12 fixed-phrase samples and their compilation. Run `.venv/bin/python check_duckvoice.py "Version name" "Hypothesis for this round"` to generate four English comparison samples and seal a new batch. Validation checks silence, clipping, duplicate audio and agreement with the compilation. After reviewing the source, add the batch ID and SHA-256 of its `start.json` to `ENGINES` in [duckvoice_host.py](duckvoice_host.py), newest first. Restart the lab to enable generation. Archiving a batch alone never executes its code.
+After changing the timbre, run `make duckvoice-demo` to export the 12 fixed-phrase samples and their compilation. Run `.venv/bin/python -m lab.check_duckvoice "Version name" "Hypothesis for this round"` to generate four English comparison samples and seal a new batch. Validation checks silence, clipping, duplicate audio and agreement with the compilation. After reviewing the source, add the batch ID and SHA-256 of its `start.json` to `ENGINES` in [duckvoice_host.py](lab/duckvoice_host.py), newest first. Restart the lab to enable generation. Archiving a batch alone never executes its code.
 
 ### Singing in “qua”
 
@@ -94,12 +94,12 @@ Use `--list-songs` for IDs and substitute an ID for `orbit`. The JSON on standar
 make .cache/duckvoice_demo
 .cache/duckvoice_demo --list-songs
 .cache/duckvoice_demo --song orbit > .cache/orbit.wav 2> .cache/orbit.json
-.venv/bin/python check_duckvoice.py --songs "DuckVoice Zero · Version name" "Hypothesis for this round"
+.venv/bin/python -m lab.check_duckvoice --songs "DuckVoice Zero · Version name" "Hypothesis for this round"
 ```
 
 ## Experiment ledger
 
-[history_store.py](history_store.py) writes each batch from `experiments.py`, `benchmarks.py` and `rounds.py` to [training_history/](training_history/). For each trial it saves the replay before appending a log entry. It seals the results at the end of the batch. Rerunning a trial, rebuilding a cache or clearing a display copy leaves the originals intact. Identical data share one compressed object keyed by SHA-256. History offers no delete action.
+[history_store.py](lab/history_store.py) writes each batch from `lab.experiments`, `lab.benchmarks` and `lab.rounds` to [training_history/](training_history/). For each trial it saves the replay before appending a log entry. It seals the results at the end of the batch. Rerunning a trial, rebuilding a cache or clearing a display copy leaves the originals intact. Identical data share one compressed object keyed by SHA-256. History offers no delete action.
 
 | Location | Contents |
 | --- | --- |
@@ -112,7 +112,7 @@ make .cache/duckvoice_demo
 
 The original migration preserved 335 tuning files in `materials-*.zip`. Those bundles belong to the original archive. The public checkout includes a selection of sealed batches. On the first launch or before a retest, the importer picks up legacy results. Their import time, notes and source reflect the migration date. Missing historical candidates or trajectories cannot be recovered. A forced stop leaves the written records in place and verification reports the unsealed batch.
 
-Run `.venv/bin/python history_store.py verify` to check sealed batches, logs, trajectory lengths and digests. Preserve the originals if verification fails. Read the exact bytes of a file with `history_store.read_object(history_store.STORE, digest)`. Commit and push the full `training_history/` for your project with the code and back it up on another device. Local checks cannot protect against disk failure or removal of the entire directory. Never prune the archive, reorder old rounds or leave the only copy in a cache.
+Run `.venv/bin/python -m lab.history_store verify` to check sealed batches, logs, trajectory lengths and digests. Preserve the originals if verification fails. After `from lab import history_store`, read the exact bytes of a file with `history_store.read_object(history_store.STORE, digest)`. Commit and push the full `training_history/` for your project with the code and back it up on another device. Local checks cannot protect against disk failure or removal of the entire directory. Never prune the archive, reorder old rounds or leave the only copy in a cache.
 
 In the [supine search example](http://127.0.0.1:8765/?lab&search&lang=en&at=20261231T000843099775Z-c39e8d8820ea), select a round, candidate and starting angle to inspect parameters, cost and failed replays. From B8 onward, every candidate retains all trajectories actually run. Early rejection can leave a partial set. A short, single-pass screen does not qualify as three-repeat acceptance. Compact replays save torso pose, joint angles and contacts at 50 Hz and reconstruct the rigid bodies from the skeleton saved with the batch.
 
@@ -121,7 +121,7 @@ In the [supine search example](http://127.0.0.1:8765/?lab&search&lang=en&at=2026
 Use the following interface in the main process. Supply the seed, hypothesis, ranges, criteria and version through `options`. Log each candidate as soon as it finishes, including failures and rejections. Use serializable Python scalars and `None` for missing data. Each invocation gets a new batch ID even if the script and title are unchanged.
 
 ```python
-from history_store import search
+from lab.history_store import search
 
 with search(title, script=__file__, options={"seed": seed, "hypothesis": hypothesis,
                                            "ranges": ranges, "cases": cases}) as ledger:
@@ -133,36 +133,36 @@ with search(title, script=__file__, options={"seed": seed, "hypothesis": hypothe
 
 ## Simulation setup
 
-For a fresh checkout, install a C99 compiler (`cc` by default, configurable with `CC`), Python 3.12, curl and npm. The viewer uses a local Three.js installation. Enable WebGL 2 in your browser.
+Run these commands from the project root. The [lab package](lab/) contains the simulation scripts and both dependency lists. For a fresh checkout, install a C99 compiler (`cc` by default, configurable with `CC`), Python 3.12, curl and npm. The viewer uses a local Three.js installation. Enable WebGL 2 in your browser.
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python fetch_assets.py --viewer
+.venv/bin/python -m pip install -r lab/requirements.txt
+.venv/bin/python -m lab.fetch_assets --viewer
 npm ci --ignore-scripts
-.venv/bin/python watch.py
+.venv/bin/python -m lab.watch
 ```
 
 This minimal launch runs the gait experiments. To compare all seven families with the official models, stop the running server and use the following commands. For Zero-only full-body tests, skip the optional Alpha dependencies and remove `--alpha` from both commands while keeping `--behaviors`.
 
 ```sh
-.venv/bin/python -m pip install -r requirements-alpha.txt
-.venv/bin/python fetch_assets.py --viewer --alpha --behaviors
-.venv/bin/python watch.py --alpha --behaviors
+.venv/bin/python -m pip install -r lab/requirements-alpha.txt
+.venv/bin/python -m lab.fetch_assets --viewer --alpha --behaviors
+.venv/bin/python -m lab.watch --alpha --behaviors
 ```
 
 For headless Zero gait simulation and regression tests, install the base Python dependencies and run the commands below. With no flags, the asset fetcher downloads only four collision meshes, skipping visual meshes and ONNX.
 
 ```sh
-.venv/bin/python fetch_assets.py
-.venv/bin/python experiments.py
+.venv/bin/python -m lab.fetch_assets
+.venv/bin/python -m lab.experiments
 .venv/bin/python -m unittest -v
 ```
 
 With all assets installed, retest full-body motion and check the viewer’s scoring. Official comparisons also seal the eight extra recovery angles and twelve intermediate supine angles separately. The lab links and reports each batch by ID.
 
 ```sh
-.venv/bin/python benchmarks.py --alpha
+.venv/bin/python -m lab.benchmarks --alpha
 node --test tests/*.test.js
 ```
 
@@ -171,17 +171,17 @@ node --test tests/*.test.js
 The following commands seal the [six routines](CAPABILITIES.md#six-routines) in three batches. The main test has 17 groups. Pushing 200 ms earlier gives 10 groups, and pushing 100 ms earlier gives another 10. Each group starts from a reset three times. Any failure produces a nonzero exit code.
 
 ```sh
-.venv/bin/python check_routines.py 'Main' 'Verify all six routines and braking with fixed parameters' --verify
-.venv/bin/python check_routines.py 'Early push' 'Move the push 200 ms earlier' --verify --push-shift=-10
-.venv/bin/python check_routines.py 'Intermediate push' 'Reproduce the forward push that destabilized Moonwalk' --verify --push-shift=-5
+.venv/bin/python -m lab.check_routines 'Main' 'Verify all six routines and braking with fixed parameters' --verify
+.venv/bin/python -m lab.check_routines 'Early push' 'Move the push 200 ms earlier' --verify --push-shift=-10
+.venv/bin/python -m lab.check_routines 'Intermediate push' 'Reproduce the forward push that destabilized Moonwalk' --verify --push-shift=-5
 ```
 
 If the main batch predates the routines, the lab adds S41 to the display. After a full rerun, the new main test takes priority and earlier batches stay intact. S41, S42 and S43 match the conditions of S15, S16 and S29 respectively. S29 retains the Moonwalk loss of balance.
 
-The [routine tuner](tune_routines.py) exposes adjustable C parameters only in a temporary host library. For each nonzero push, `paired` tests 200 ms early and then the scheduled onset. `triple` adds a 100 ms early trial first. The first failure rejects the candidate. Each tested trajectory is archived. Formal retests use read-only parameters in a normal build.
+The [routine tuner](lab/tune_routines.py) exposes adjustable C parameters only in a temporary host library. For each nonzero push, `paired` tests 200 ms early and then the scheduled onset. `triple` adds a 100 ms early trial first. The first failure rejects the candidate. Each tested trajectory is archived. Formal retests use read-only parameters in a normal build.
 
 ```sh
-.venv/bin/python tune_routines.py 'Bow balance' 'Compare two backward hip shifts' bow '{"bow_shift":[0.35,0.36]}' '[0.25,-0.25,0]' paired
+.venv/bin/python -m lab.tune_routines 'Bow balance' 'Compare two backward hip shifts' bow '{"bow_shift":[0.35,0.36]}' '[0.25,-0.25,0]' paired
 ```
 
 ### Retest supine recovery and drive commands
@@ -189,11 +189,11 @@ The [routine tuner](tune_routines.py) exposes adjustable C parameters only in a 
 Each command writes a separate archive and preserves the current main test. The first three cover the original five angles, eight extra angles and twelve intermediate angles. The fourth combines all 25. The last compares drive commands with 0, 20 and 40 ms control delays applied equally to both sides.
 
 ```sh
-.venv/bin/python check_recovery.py 'Supine · original five' back
-.venv/bin/python check_recovery.py 'Supine · eight extra' back --extended
-.venv/bin/python check_recovery.py 'Supine · twelve intermediate' back --midpoints
-.venv/bin/python check_recovery.py 'Supine · three attempts at each of 25 angles' back --all-angles
-.venv/bin/python check_drive.py
+.venv/bin/python -m lab.check_recovery 'Supine · original five' back
+.venv/bin/python -m lab.check_recovery 'Supine · eight extra' back --extended
+.venv/bin/python -m lab.check_recovery 'Supine · twelve intermediate' back --midpoints
+.venv/bin/python -m lab.check_recovery 'Supine · three attempts at each of 25 angles' back --all-angles
+.venv/bin/python -m lab.check_drive
 ```
 
 [Supine acceptance](CAPABILITIES.md#supine-recovery-by-attempt) tracks first-attempt success separately. Every Zero trial checks `attempts` in the C99 state. A recovery that stabilizes after an automatic retry stays in the archive as a failure. The original timer scores the last out-of-bounds sample. `stableFrom` records the first sample that remains in bounds. Only trajectory data are available to score the official model.
@@ -201,8 +201,8 @@ Each command writes a separate archive and preserves the current main test. The 
 For an offline feedback search or a damped least-squares search, respectively, run one of the following commands.
 
 ```sh
-.venv/bin/python tune_supine.py 'Supine · tuck feedback' --adjust tuck --cases=-.0875 --seed 860
-.venv/bin/python tune_extension.py 'Supine · landing speed margin' --stage settle --cases=.0625,.15,-.15,.125,.025,-.075,-.0875,-.025 --tick 49 --frames 75 --step .0006 --rounds 7
+.venv/bin/python -m lab.tune_supine 'Supine · tuck feedback' --adjust tuck --cases=-.0875 --seed 860
+.venv/bin/python -m lab.tune_extension 'Supine · landing speed margin' --stage settle --cases=.0625,.15,-.15,.125,.025,-.075,-.0875,-.025 --tick 49 --frames 75 --step .0006 --rounds 7
 ```
 
 The second starts from the current code parameters and records every perturbation and trial update. Keep short-window screening results separate from acceptance scores. Write selected parameters back to [landing.h](components/microduck_zero/landing.h) and repeat the closed-loop tests above.
@@ -211,10 +211,10 @@ The second starts from the current code parameters and records every perturbatio
 
 - [zero.h](components/microduck_zero/zero.h) defines fixed-size inputs, outputs, joint order and per-robot state. [zero.c](components/microduck_zero/zero.c) handles startup, gait, crouching, posture feedback, heading correction, balance after pushes, turning and braking. It requires no dynamic allocation, operating system calls or simulator.
 - `zero_step` runs the mode chosen at reset. `ZERO_WALK` uses `zero_default_gait` and `ZERO_SPRINT` uses `zero_sprint_gait`. During search and retesting, `zero_step_gait` takes fixed `zero_gait` parameters in `ZERO_WALK` mode. Turns retain their original parameters.
-- [policy.py](policy.py) compiles the same code into a local shared library and calls it through ctypes. A new process recompiles after source or header changes. **Run again** launches a new process and reports build failures. The original Python implementation remains only in the [migration tests](tests/python_reference.py). C99 also reproduces the initial foot-dragging gait.
-- [sim.py](sim.py) supplies sensor data, applies test pushes, advances physics and records results. [baseline.py](baseline.py) loads ONNX and generates comparison commands only when Alpha is explicitly enabled.
+- [policy.py](lab/policy.py) compiles the same code into a local shared library and calls it through ctypes. A new process recompiles after source or header changes. **Run again** launches a new process and reports build failures. The original Python implementation remains only in the [migration tests](tests/python_reference.py). C99 also reproduces the initial foot-dragging gait.
+- [sim.py](lab/sim.py) supplies sensor data, applies test pushes, advances physics and records results. [baseline.py](lab/baseline.py) loads ONNX and generates comparison commands only when Alpha is explicitly enabled.
 - [behavior.c](components/microduck_zero/behavior.c) handles gamepad velocity and action requests, sitting, standing, recovery, beak motion, kicking, skating and rolling. [voice.c](components/microduck_zero/voice.c) schedules chirps for each robot. Both compile with the gait core. See the [runtime interfaces](CAPABILITIES.md#runtime-interfaces).
-- [benchmarks.py](benchmarks.py) runs and measures the full-body scenes. [reference.py](reference.py) loads matching ONNX weights only for official comparisons.
+- [benchmarks.py](lab/benchmarks.py) runs and measures the full-body scenes. [reference.py](lab/reference.py) loads matching ONNX weights only for official comparisons.
 
 ### Host and ESP32 integration
 
@@ -286,7 +286,7 @@ Zero stood for 60 s, crouched about 12.9 mm and stood up, turned left 91.7° and
 
 ### How to interpret the scores
 
-- See [experiments.py](experiments.py) for the exact conditions. A trial ends early if tilt exceeds 0.8 rad or the torso drops below 7 cm. A stable stop requires final tilt below 0.1 rad and torso speed below 5 cm/s over the last 0.4 s.
+- See [experiments.py](lab/experiments.py) for the exact conditions. A trial ends early if tilt exceeds 0.8 rad or the torso drops below 7 cm. A stable stop requires final tilt below 0.1 rad and torso speed below 5 cm/s over the last 0.4 s.
 - Straight travel requires a final position of 1.98–2.10 m, peak lateral drift under 10 cm, single support for more than half the measured frames and at least 12 support changes. Turns allow 15° angular error and 8 cm displacement and require alternating steps.
 - The local baseline uses Pollen Robotics’ Alpha walking and stand weights. Requests are 0.3 m/s for walking and ±1.5 rad/s for turns in place. The controllers start braking at different angles. Alpha stand requests only a 5 mm drop and is excluded from the 10 mm crouch assessment. Commands, steering corrections and simulator settings affect the comparison.
 - The runs use fixed ground and initial conditions. Sensor noise, friction variation and hardware performance remain unverified. See [platform differences](CONTRIBUTING.md#platforms-and-performance) before comparing a new run.

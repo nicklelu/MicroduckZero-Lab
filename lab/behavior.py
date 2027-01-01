@@ -1,7 +1,7 @@
 """ctypes adapter for the C99 command stream and accessory outputs."""
 import ctypes as ct
 import numpy as np
-from policy import JointVector, _library, _Input, _State
+from lab.policy import JointVector, _library, _Input, _State
 
 ACTIONS = ("hold", "drive", "crouch", "seat", "getup", "pick", "kickL", "kickR",
            "skate", "glide", "spin", "roll", "strikeL", "flamingo", "happyHop", "madSpin",

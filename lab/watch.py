@@ -1,19 +1,18 @@
-"""Local-only viewer. Run with .venv/bin/python watch.py [--alpha]."""
+"""Local-only viewer. Run with .venv/bin/python -m lab.watch [--alpha]."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
-from pathlib import Path
 import re
 import subprocess
 import sys
 import threading
-import duckvoice_host
-import history_store as history
 from urllib.parse import parse_qsl, urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
-ROOT = Path(__file__).resolve().parent
+from lab import ROOT, duckvoice_host
+from lab import history_store as history
+
 THREE = ROOT / "node_modules/three"
 STATIC = {
     "/": ROOT / "web/index.html",
@@ -136,7 +135,7 @@ class Viewer(BaseHTTPRequestHandler):
             if not self.server.joystick.acquire(blocking=False):
                 return self.send_error(409)
             try:
-                from drive import simulate
+                from lab.drive import simulate
                 size = int(self.headers.get("Content-Length", 0))
                 if not 0 < size <= 16384:
                     return self.send_error(400)
@@ -165,9 +164,7 @@ class Lab(ThreadingHTTPServer):
         self.bench = None
         self.process = None
         self.history = None
-        self.command = [sys.executable, str(ROOT / "experiments.py")]
-        if alpha:
-            self.command.append("--alpha")
+        self.alpha = alpha
 
     def server_close(self):
         super().server_close()
@@ -179,15 +176,14 @@ class Lab(ThreadingHTTPServer):
             if any(p and p.poll() is None for p in (self.process, self.bench)) or (
                     self.history and self.history.is_alive()):
                 return False
-            self.process = subprocess.Popen(self.command, cwd=ROOT)
-            if self.behaviors and (not self.bench or self.bench.poll() is not None):
-                self.bench = subprocess.Popen([sys.executable, str(ROOT / "benchmarks.py"),
-                                               *self.command[2:]], cwd=ROOT)
-            if not self.history or not self.history.is_alive():
-                self.history = threading.Thread(target=subprocess.run, daemon=True,
-                                                args=([sys.executable, str(ROOT / "rounds.py"), "--pushes"],),
-                                                kwargs={"cwd": ROOT})
-                self.history.start()
+            options = ["--alpha"] if self.alpha else []
+            self.process = subprocess.Popen([sys.executable, "-m", "lab.experiments", *options], cwd=ROOT)
+            if self.behaviors:
+                self.bench = subprocess.Popen([sys.executable, "-m", "lab.benchmarks", *options], cwd=ROOT)
+            self.history = threading.Thread(target=subprocess.run, daemon=True,
+                                            args=([sys.executable, "-m", "lab.rounds", "--pushes"],),
+                                            kwargs={"cwd": ROOT})
+            self.history.start()
             return True
 
 

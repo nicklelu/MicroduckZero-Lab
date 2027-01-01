@@ -5,11 +5,12 @@ import xml.etree.ElementTree as ET
 import mujoco as mj
 import numpy as np
 
-from policy import JOINTS, Zero
+from lab import ROOT
+from lab.policy import JOINTS, Zero
 
 HZ = 50
 
-MODEL = Path(__file__).resolve().parent / 'model'
+MODEL = ROOT / 'model'
 
 
 def model():
@@ -57,7 +58,7 @@ def run(m, task, reference=False, push=(0., 0.), push_start=3., limit=80., trace
     right = m.geom('right_foot_collision').id
     home = m.key('STAND').ctrl.copy()
     if reference:
-        from baseline import Alpha
+        from lab.baseline import Alpha
         name = 'walking' if task in ('walk', 'left', 'right') else 'stand'
         policy = Alpha(home, MODEL.parent / '.cache' / f'alpha_{name}.onnx', task)
     else:

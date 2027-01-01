@@ -13,7 +13,7 @@ To try installed running and action skills on your own duck, start with the [Run
 
 ## Play the recorded demo
 
-1. [Download the ZIP](https://github.com/nicklelu/MicroduckZero-Lab/archive/refs/heads/main.zip) and extract it. Open the extracted folder and find `start.py`, `model` and `training_history`. Keep them together.
+1. [Download the ZIP](https://github.com/nicklelu/MicroduckZero-Lab/archive/refs/heads/main.zip) and extract it. Find `start.py` in the extracted folder. Keep the entire folder together, including `lab/`, `model/` and `training_history/`.
 2. Open a terminal in that folder. On macOS, type `cd` followed by a space, drag the folder into Terminal and press Return. On Linux, use **Open in Terminal**. On Windows, open the folder in Explorer, type `powershell` in its address bar and press Enter.
 3. Run `python3 --version` (Windows: `py -3 --version`) and `curl --version` (Windows: `curl.exe --version`). If needed, [install Python 3.10 or newer](https://www.python.org/downloads/) and [curl](https://curl.se/download.html) first. The recorded demo uses Python’s standard library. The full simulator instructions below target macOS and Linux.
 4. Run **`python3 start.py`** or **`py -3 start.py`**. The first run downloads meshes from Pollen Robotics and the locked Three.js package from npm. Later runs use local copies. No cloud account, Python packages or gamepad are needed.
@@ -39,10 +39,10 @@ Switching views never starts training. To change the input, start a live session
 Stop the recorded demo with Ctrl+C. Follow the [live setup instructions](README.md#make-the-simulated-duck-respond) once on macOS or Linux. On later visits, start the live lab from the project folder.
 
 ```sh
-.venv/bin/python watch.py --behaviors
+.venv/bin/python -m lab.watch --behaviors
 ```
 
-1. Open the URL printed by `watch.py` and select **Motion replays**. The initial benchmarks take time. Wait for results and a loaded duck.
+1. Open the URL printed by `lab.watch` and select **Motion replays**. The initial benchmarks take time. Wait for results and a loaded duck.
 2. Connect a gamepad to the computer or use the keyboard. Keep the browser tab focused. Choose **Record gamepad · 2.5 s**. Hold W for about a second, release and wait.
 3. Use W/S for forward and backward, A/D for sideways travel, Q/E for turning. A pad uses the left stick for travel and right stick for turning. The browser records **2.5 seconds**, then runs a simulation and shows a replay. The commands never reach your physical robot.
 4. To compare the optional downloaded policies, follow [the separate Alpha setup](GUIDE.md#simulation-setup). Use `--rerun` to request a new batch if a complete local run already exists. New experiments create new archives.

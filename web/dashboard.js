@@ -232,7 +232,7 @@ function overview() {
         items = summaries(data || {rows:[]},runs?.results,extra)
         version = next
         const count = side => data?.rows.reduce((n,r)=>n+(r[side]?.length || 0),0) || 0
-        info.textContent = data?.error || runs?.error || (!data ? '未加载动作测试。使用 watch.py --alpha --behaviors 生成对照。' :
+        info.textContent = data?.error || runs?.error || (!data ? '未加载动作测试。使用 python -m lab.watch --alpha --behaviors 生成对照。' :
           '动作实验 '+data.rows.length+' 项　·　官方 '+count('official')+' 组　/　Zero '+count('zero')+' 组　·　'+(data.repeats?'每组重置三遍，全部成功才通过。':'')+'两米直行另测，官方横移和轮滑对指令幅度与延迟敏感。')
         render()
       }

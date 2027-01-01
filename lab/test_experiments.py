@@ -7,12 +7,12 @@ from unittest.mock import patch
 
 import numpy as np
 
-import experiments
-import rounds
-from experiments import CASES, SPRINT_PUSH_TIME, summarize
-from policy import default_gait
-from sim import HZ, model, run
-from watch import visuals
+from lab import experiments
+from lab import rounds
+from lab.experiments import CASES, SPRINT_PUSH_TIME, summarize
+from lab.policy import default_gait
+from lab.sim import HZ, model, run
+from lab.watch import visuals
 
 
 class MotionTests(unittest.TestCase):

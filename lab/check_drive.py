@@ -2,8 +2,8 @@
 from pathlib import Path
 import tempfile
 
-from benchmarks import CASES, REPEATS, repeat_group
-from history_store import Ledger
+from lab.benchmarks import CASES, REPEATS, repeat_group
+from lab.history_store import Ledger
 
 COMMANDS = {"strafe": (.06,-.06,.10,-.10,.15,-.15,.20,-.20),
             "drive": (.135,-.08,.20,.30), "steer": (1.,-1.), "skate": (.3,.5)}
