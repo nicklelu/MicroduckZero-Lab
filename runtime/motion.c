@@ -77,14 +77,17 @@ int mz_tick(const double *q, const double *gyro, const double *gravity,
     zero_response result;
     const double *target;
     int done;
+    /* Pre-roll the neutral pose before starting an edge-triggered routine.
+     * Blending away the first 300 ms of a spin drops its weight transfer. */
+    int prepare=action[s->id] && s->ticks<=15;
     if (!action[s->id]) {
         if (zero_step(&s->gait,&in,20000,&step)) return -1;
         done=step.finished || (s->id==MZ_SQUAT && s->ticks>=270);
         target=step.target;
     } else {
-        zero_command command={s->done ? ZERO_HOLD : action[s->id],0,0,0};
+        zero_command command={prepare || s->done ? ZERO_HOLD : action[s->id],0,0,0};
         if (zero_behavior_step(&s->body,&in,&command,20000,&result)) return -1;
-        done=s->body.active==ZERO_HOLD;
+        done=!prepare && s->body.active==ZERO_HOLD;
         target=result.target;
     }
     if (done || s->done) s->done++;

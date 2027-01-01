@@ -61,6 +61,9 @@ jobs:
             *.h
             *.c
             *.txt
-      - run: python3 runtime/prepare_robotd.py upstream
-      - run: cargo check --locked -p robotd
-        working-directory: upstream
+      - name: Compile with the original Cargo lock and daemon types
+        run: |
+          rsync -a --exclude=.git upstream/ "$RUNNER_TEMP/robot/"
+          python3 runtime/prepare_robotd.py "$RUNNER_TEMP/robot"
+          cd "$RUNNER_TEMP/robot"
+          cargo check --locked -p robotd
