@@ -2,7 +2,17 @@
 
 用 C99 控制 Microduck，用 Python 和 CPU 版 MuJoCo 做仿真、优化和测试。Zero 每秒读取 50 次姿态、角速度和关节位置，以周期函数协调双腿，通过髋关节和踝关节反馈维持平衡。导航和停车使用仿真提供的朝向及全局位置。可选的 Alpha 对照单独加载 ONNX。
 
-[首次使用](README.md#中文快速开始) · [实机与仿真的区别](OWNERS.md) · [实机语音安装与控制切换](runtime/README.md)
+[首次使用](#中文快速开始) · [实机与仿真的区别](OWNERS.md) · [实机语音安装与控制切换](runtime/README.md)
+
+## 中文快速开始
+
+无需安装即可观看 [Zero 与 Alpha 的两米仿真对比](https://nicklelu.github.io/MicroduckZero-Lab/#race) 和 [动作、语音与歌曲合集](https://nicklelu.github.io/MicroduckZero-Lab/#highlights)。也可以直接看 [跑步](https://nicklelu.github.io/MicroduckZero-Lab/#running)、[开心跳跃](https://nicklelu.github.io/MicroduckZero-Lab/#happyHop)，或试听 [四种情绪](https://nicklelu.github.io/MicroduckZero-Lab/#voice) 和 [小鸭唱歌](https://nicklelu.github.io/MicroduckZero-Lab/#orbit)。
+
+实机用户可查看 [跑步与动作、恢复控制、唱歌与语音](runtime/README.md)，下载 [ARM64 预览版和校验文件](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.2)。原厂模式下先运行 `~/microduck-zero stock list` 查看已配置的技能。调用已有技能无需开发板或签名密钥，官方控制器始终接管，动作结束后客户端会检查是否回到静止步态。跑步需要另有适配的已安装技能。Zero 自研 C99 冲刺仍需签名开发版。尚未完成实机验证。
+
+解压项目，在包含 `start.py` 的目录运行 `python3 start.py --lang zh`。首次启动会联网下载模型网格和网页依赖，浏览器打开「开心跳跃」。也可以切到「步态实验」比较冲刺与稳走，或在「语音试听」听四种情绪。终端按 Ctrl+C 关闭。整个过程在电脑上完成，不会连接、刷写或控制实体小鸭。
+
+[七类动作对照](CAPABILITIES.md) · [训练档案](#训练档案)
 
 ## 查看实验
 
@@ -74,6 +84,8 @@ make .cache/duckvoice_demo
 .cache/duckvoice_demo --song orbit > .cache/orbit.wav 2> .cache/orbit.json
 .venv/bin/python check_duckvoice.py --songs "DuckVoice Zero · 版本名" "本轮假设"
 ```
+
+<a id="experiment-ledger"></a>
 
 ## 训练档案
 
@@ -206,6 +218,8 @@ make esp32-object ESP_CC=xtensa-esp32-elf-gcc
 | Zero 冲刺 第 251 轮（当前） | 6.94 s | 4.45 mm | 16.12° | 4.62° | 8.78° | 1.18 cm | 90.2% |
 | 平地最快 第 178 轮 | 6.78 s | 31.29 mm | 14.75° | 4.91° | 15.60° | 9.00 cm | 86.0% |
 | Alpha walking | 16.82 s | 10.82 mm | 5.82° | 3.60° | 3.61° | 3.71 cm | 93.2% |
+
+<a id="sprint"></a>
 
 ### 冲刺
 
