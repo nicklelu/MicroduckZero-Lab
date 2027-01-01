@@ -1,0 +1,66 @@
+name: Zero Runtime
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build and test on Linux ARM64
+        run: |
+          uname -m
+          make -C runtime CC=clang all test
+          .cache/runtime/microduck-zero --pcm sing orbit | wc -c
+      - name: Check published ARM64 binary
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cd runtime
+          python3 - <<'PY'
+          import install, pathlib
+          path = pathlib.Path(install.ASSET)
+          with install.urlopen(install.URL, timeout=60) as response:
+              path.write_bytes(install.verify(response.read()))
+          path.chmod(0o700)
+          PY
+          ./microduck-zero-aarch64 version
+          ./microduck-zero-aarch64 list
+          ./microduck-zero-aarch64 --pcm say curious 'Hello, little duck!' > hello.raw
+          test "$(wc -c < hello.raw)" -gt 48000
+          ./microduck-zero-aarch64 --pcm sing orbit > orbit.raw
+          test "$(wc -c < orbit.raw)" -eq 1264416
+          if ./microduck-zero-aarch64 run bow --live; then exit 1; fi
+  robotd:
+    name: Check optional adapter against the pinned daemon
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: pollen-robotics/microduck
+          ref: 40f02ee9a4d21d5dd97a4194ff83a688341cf137
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            *.rs
+            *.toml
+            Cargo.lock
+            *.json
+            *.urdf
+            *.xml
+            *.proto
+            *.md
+            *.pub
+            *.h
+            *.c
+            *.txt
+      - run: python3 runtime/prepare_robotd.py upstream
+      - run: cargo check --locked -p robotd
+        working-directory: upstream
