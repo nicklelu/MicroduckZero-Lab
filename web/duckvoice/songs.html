@@ -1,0 +1,92 @@
+<header>
+  <strong class="brand">DuckVoice Zero</strong>
+  <nav aria-label="试听模式">
+    <a href="/?voice">自由试听</a>
+    <a href="/?voice&amp;songs" aria-current="page">唱歌</a>
+    <a href="/?voice&amp;compare">情绪对照</a>
+    <a href="/?voice&amp;versions">版本对比</a>
+    <a href="/?voice&amp;blind">盲听测试</a>
+  </nav>
+  <a id="lab" href="/?history">返回训练历史 ↗</a>
+</header>
+<main>
+  <section class="deck" aria-label="播放控制">
+    <div id="turntable">
+      <div class="record"><img src="cover.svg" alt="戴着深绿耳机的小鸭" width="460" height="460"></div>
+      <svg class="arm" viewBox="0 0 100 220" fill="none" aria-hidden="true">
+        <circle cx="69" cy="30" r="22" fill="#fff5ca" stroke="#163d31" stroke-width="6"/>
+        <path d="M69 29V133L29 183" stroke="#163d31" stroke-width="13" stroke-linejoin="round"/>
+        <path d="M69 29V133L29 183" stroke="#fff5ca" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="23" y="160" width="22" height="42" rx="5" fill="#163d31" transform="rotate(38 34 181)"/>
+        <circle cx="69" cy="30" r="8" fill="#163d31"/>
+      </svg>
+    </div>
+    <div class="now">
+      <h2 id="title" aria-live="polite"></h2>
+      <span id="tempo"></span>
+    </div>
+    <div class="timeline">
+      <span id="elapsed">0:00</span>
+      <input id="seek" type="range" step="0.01" value="0" min="0" aria-label="歌曲进度" disabled>
+      <span id="duration"></span>
+    </div>
+    <div class="transport">
+      <button id="partA" class="part" aria-label="从 A 段播放" hidden>A 段</button>
+      <button id="previous" aria-label="上一首" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h3v16H4zm16 0v16L8 12z"/></svg></button>
+      <button id="play" aria-label="播放" disabled><span class="glyph"></span></button>
+      <button id="next" aria-label="下一首" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4h3v16h-3zM4 4v16l12-8z"/></svg></button>
+      <button id="partB" class="part" aria-label="从 B 段播放" hidden>B 段</button>
+    </div>
+    <div id="takes" role="group" aria-label="同小节对听" hidden>
+      <div class="compare-label">
+        <strong><span>对听小节</span> <span id="bar">01</span></strong>
+        <span>拖动进度条换起点</span>
+      </div>
+      <button data-book="cartoons" data-take="Q7">Q7 初版</button>
+      <button data-book="cartoons" data-take="Q8">Q8 分句</button>
+      <button data-book="cartoons" data-take="Q9">Q9 唱法</button>
+      <button data-book="hooks" data-take="Q10">Q10 短版</button>
+      <button data-book="hooks" data-take="Q11">Q11 收尾</button>
+    </div>
+  </section>
+  <section class="playlist" aria-label="歌单">
+    <div class="kicker">DuckVoice Zero <span>清唱</span>
+      <select id="edition" aria-label="唱歌版本" disabled><option>载入版本…</option></select>
+    </div>
+    <h1 lang="en">Qua, qua, qua!</h1>
+    <div id="lyrics" aria-hidden="true" translate="no"></div>
+    <div class="actions">
+      <button id="all" disabled><span class="glyph"></span><span id="verb">全部播放</span></button>
+      <button id="repeat" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 2 3 3-3 3M19 5H8a5 5 0 0 0-5 5v2m5 10-3-3 3-3m-3 3h11a5 5 0 0 0 5-5v-2"/>
+        </svg>
+        <span>循环 8 小节</span>
+      </button>
+      <a id="download" download>下载 WAV ↓</a>
+    </div>
+    <div id="books" role="group" aria-label="选择歌单" hidden>
+      <button id="hooks"><span>动画短版</span></button>
+      <button id="cartoons"><span>动画主题曲</span></button>
+      <button id="films"><span>电影主题曲</span></button>
+      <button id="classics"><span>经典与原创</span></button>
+    </div>
+    <div id="tracks"></div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+</main>
+<footer>
+  <div><span>纯 C99 离线合成 · 无神经网络，无录音采样</span>
+    <span id="source" hidden>根据你提供的简谱演唱，部分时值按拍号分配。</span>
+  </div>
+  <a id="archive" href="/?history">查看本批记录 ↗</a>
+</footer>
+<audio id="audio" preload="auto"></audio>
+<template id="track">
+  <button class="track">
+    <span class="glyph"></span>
+    <span class="description"><strong></strong><small></small></span>
+    <span class="notes" aria-hidden="true"></span>
+    <span class="duration"></span>
+  </button>
+</template>

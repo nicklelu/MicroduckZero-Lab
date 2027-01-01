@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microduck Zero · 仿真实验室</title>
+<link rel="stylesheet" href="/dashboard.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three.module.min.js"}}</script>
+<header><div class="row">
+  <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#192921"/><path d="M8 19h8v-4a8 8 0 0 1 16 0v4h4v4H25v3c0 4-4 6-9 6S6 28 6 22v-4Z" fill="#ffd553"/><circle cx="26" cy="14" r="2.3" fill="#192921"/></svg>
+  <b>Microduck Zero</b><span class="divider">仿真实验室</span>
+  <nav aria-label="实验室">
+    <a href="/" data-page="overview">能力对比</a>
+    <a href="/?gait" data-page="gait">步态实验</a>
+    <a href="/?lab" data-page="lab">动作回放</a>
+    <a href="/?voice" data-page="voice">语音试听</a>
+    <a href="/?history" data-page="history">训练历史</a>
+  </nav>
+  <div class="grow"></div><span id="status" role="status">连接中</span>
+  <button id="rerun" disabled>↻ 重新实验</button>
+  <button type="button" id="language" translate="no" lang="en" aria-label="Switch to English">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+    <span>English</span>
+  </button>
+</div></header>
+<aside id="replay-note" hidden>
+  <strong>模拟回放</strong>
+  <span>正在查看保存的实验，不会连接或控制实体小鸭。</span>
+  <a href="/?gait">试试两米冲刺</a>
+  <a href="/?voice&amp;songs">听小鸭唱歌</a>
+</aside>
+<main id="dashboard" hidden></main>
+<div id="voice" hidden></div>
+<main id="viewer" hidden>
+  <div id="past" hidden></div>
+  <div class="row title">
+    <h1 id="title">直行 2 米</h1>
+    <select id="picker" aria-label="切换实验"></select>
+    <div class="grow"></div>
+    <div class="tabs" id="policies">
+      <button data-kind="sprint" aria-pressed="true">Zero 冲刺</button>
+      <button data-kind="zero">Zero 稳走</button>
+      <button data-kind="round" id="timeline" disabled>优化历程</button>
+      <button data-kind="alpha">官方 Alpha</button>
+      <button data-kind="initial">初版步态</button>
+    </div>
+  </div>
+  <div id="demoBar" hidden>
+    <select id="motion" aria-label="选择动作"></select>
+    <select id="variant" aria-label="选择实验条件"></select>
+    <select id="repeat" aria-label="选择复测遍次" hidden></select>
+    <div class="tabs"><button id="ours">Zero</button><button id="theirs">官方模型</button></div>
+    <a id="toRoutines" href="#routines" hidden>趣味动作 ↓</a>
+    <span class="grow"></span><button id="stick">录制手柄 · 2.5 秒</button>
+  </div>
+  <div id="roundbar" hidden>
+    <button id="prev" aria-label="上一轮">‹</button>
+    <select id="roundPicker" aria-label="查看优化轮次"></select>
+    <button id="next" aria-label="下一轮">›</button>
+    <button id="before">优化前</button><button id="best">稳走</button><button id="sprintRound">冲刺</button>
+    <button id="fastest">最快纪录</button>
+    <span class="grow"></span><span id="roundState" role="status"></span>
+  </div>
+  <div class="row caption">
+    <span id="brief"></span>
+    <button id="jump" hidden>跳到受推前</button>
+    <button id="brake" hidden>查看停车</button>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <div class="layout">
+    <section class="mainpanel">
+      <div id="scene">
+        <span class="badge" id="mode">仿真回放</span>
+        <div class="angles"><button id="front">正面</button><button id="side">侧面</button><button id="reset">复位</button></div>
+        <div id="loading">读取机器人模型…</div>
+        <span id="force" hidden></span>
+        <div class="legend">拖动旋转 · 滚轮缩放</div>
+        <div class="footrow"><span id="airborne" hidden>腾空</span><span id="left">左脚</span><span id="right">右脚</span></div>
+      </div>
+      <div class="row playback">
+        <button id="play" aria-label="播放或暂停">Ⅱ</button>
+        <output id="time">0.00</output><input type="range" id="scrub" min="0" max="1" step=".01" value="0" aria-label="回放时间">
+        <output id="duration">0.00 s</output>
+        <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+      <div id="meters"></div>
+      <div class="signals">
+        <div class="row">
+          <select id="signal" aria-label="对比曲线"><option value="body">机身摆动</option><option value="feet">足部参考点高度</option></select>
+          <div class="grow"></div><span id="curveA" class="green">● 朝向</span><span id="curveB" class="orange">● 侧倾</span>
+        </div>
+        <canvas id="chart" aria-label="前后三秒内双脚高度变化，单位毫米"></canvas>
+      </div>
+    </section>
+    <aside>
+      <div id="demoPanel" hidden>
+        <h2>同条件对照</h2>
+        <div id="demoCards"></div>
+        <div class="summary"><h2>如何判读</h2><p id="criteria"></p><p>统一采用位置舵机模型，未复现官方 BAM 电机。延迟诊断单独标注。分数仅适用于本机仿真。</p></div>
+        <div class="summary"><h2>四机同步发声</h2><p id="skew"></p><audio id="voices" controls preload="none"></audio></div>
+      </div>
+      <div id="experiments">
+      <div class="row"><h2>实验记录</h2><span class="grow"></span><span id="tally"></span></div>
+      <div class="line"><div id="progress"></div></div>
+      <div id="cases"></div>
+      <div class="summary"><h2>本次结果</h2><p id="report">等待实验数据</p></div>
+      <div id="sprintNote" class="summary" hidden>
+        <h2>冲刺抗扰对照</h2>
+        <p id="sweepScore">正在准备轻推回放…</p>
+        <button id="seePushes" disabled>逐组查看 ↓</button>
+        <button id="swapPush" hidden></button>
+      </div>
+      <div id="race" class="summary" hidden>
+        <h2>中间 1 米平均速度</h2>
+        <div id="bars"></div>
+        <p>按躯干从 0.5 米到 1.5 米的用时计算。</p>
+      </div>
+      </div>
+      <div id="archive" hidden>
+        <div class="row"><h2>逐轮对比</h2><span class="grow"></span><span id="roundCount"></span></div>
+        <div class="roundRow headings"><span>轮次</span><span>朝向峰值</span><span>横摆</span><span>到达 2 m</span></div>
+        <div id="roundList"></div>
+        <div class="summary">
+          <h2 id="stage"></h2><p id="roundReport"></p>
+          <details><summary>本轮参数</summary><div id="params"></div></details>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <section id="routines" hidden>
+    <div class="row"><h2>趣味动作</h2><span id="routineCount"></span><a id="routineHistory">实验记录 ↗</a></div>
+    <p>点击卡片查看仿真回放。每组重置三遍，全部成功才算通过。各项独立测试，暂无同条件官方对照。 <a id="middlePush" hidden>提前 100 ms 施力复测 ↗</a>　<a id="earlyPush" hidden>提前 200 ms 施力复测 ↗</a></p>
+    <div id="routineGallery"></div>
+  </section>
+  <section id="scorecard" hidden>
+    <div class="row"><h2>动作覆盖与差距</h2><span id="demoProgress"></span></div>
+    <p>点选动作查看每组回放。通过数覆盖全部条件，指标与倾角为第一组结果。起身和翻滚显示末段倾角，其他动作显示全程峰值。缺少匹配权重的项目保留待验证。</p>
+    <div class="tableWrap"><table><thead><tr><th>动作</th><th>指标</th><th>Zero 通过</th><th>官方通过</th><th>Zero 实测</th><th>官方实测</th><th>Zero 倾角</th><th>官方倾角</th></tr></thead><tbody id="demoRows"></tbody></table></div>
+  </section>
+  <section id="pushPanel" hidden>
+    <div class="row"><h2>轻推测试</h2><span id="pushCaption"></span></div>
+    <p>按施力起点对照两轮表现。每格回放从受推前 0.5 秒开始，推力 0.5 N，持续 0.1 秒。✓ 表示到达并停稳，× 表示未通过。</p>
+    <div class="tableWrap"><table id="pushGrid" aria-label="按方向和施力时刻对比冲刺稳定性"></table></div>
+  </section>
+  <section id="compare" hidden>
+    <div class="row"><h2>两米直行对照</h2><span class="grow"></span><span>相同场景 · 包含起步时间</span></div>
+    <div class="tableWrap"><table>
+      <thead><tr><th>控制器</th><th>到达时间</th><th>全程均速</th><th>中段均速</th><th>腾空占比</th><th>横摆</th><th>朝向峰值</th><th>侧倾峰值</th><th>停车朝向峰值</th><th>最大侧偏</th><th>单脚支撑</th></tr></thead>
+      <tbody id="comparisons"></tbody>
+    </table></div>
+    <p>全程均速包含起步前的 1 秒站立，中段取 0.5 至 1.5 米。腾空占比为双脚同时离地的采样比例，横摆为躯干横向位置的标准差。步态数据从第 1.6 秒后统计到首次到达 2 米前。停车朝向峰值从到达起算，最大侧偏覆盖全程。摔倒轮次保留失败前的回放。</p>
+  </section>
+  <footer>MuJoCo · CPU 仿真　/　控制频率 50 Hz　/　物理步长 5 ms　<span id="updated"></span></footer>
+</main>
+<script type="module" src="/router.js"></script>
+</html>

@@ -1,0 +1,79 @@
+main{padding:clamp(30px,6vh,68px) 0}
+.sleeve{min-width:0}
+.selector strong{white-space:nowrap}
+#amount{font-size:14px;color:var(--pine);font-variant-numeric:tabular-nums;margin-left:5px}
+#accent{accent-color:var(--pine);background:transparent;border:none;width:100%;height:26px;cursor:pointer;margin:8px 0 0;padding:0}
+#engine{margin-left:auto;font-size:14px;letter-spacing:0;min-width:0;max-width:55%;background:#f2f5ed;cursor:pointer}
+h1:lang(zh){font:750 clamp(26px,3.2vw,41px)/1.2 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:-.035em;margin:13px 0 19px}
+.editor{border:1px solid #acbeb1;border-radius:14px;background:#fffefa;padding:14px 17px 10px}
+.editor:focus-within{outline:2px solid var(--pine)}
+textarea{display:block;resize:vertical;width:100%;border:0;background:none;outline:0;font:600 clamp(20px,2.2vw,28px)/1.28 Georgia,serif;color:var(--ink);padding:0;min-height:76px;height:2.65em}
+.editor div,.samples,#output,#library>div:first-child{display:flex;align-items:center;gap:14px}
+.editor div{justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:6px}
+.samples{margin:12px 0 24px;flex-wrap:wrap;gap:7px 15px}
+.samples small,#library small,#library p,#guesses{color:var(--muted)}
+.samples button{font-size:14px;font-weight:550;color:var(--pine);border-bottom:1px dashed #8ba89b}
+.samples button:hover{border-color:var(--pine);border-bottom-style:solid}
+#emotions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#emotions button{border:1px solid #c6d1c5;border-radius:12px;padding:12px 0}
+#emotions button[aria-pressed=true]{background:var(--sun);border-color:#ebba33;color:var(--ink)}
+#emotions strong,#emotions small{display:block}
+#emotions strong{font-size:17px}
+#emotions small{margin-top:4px;font-size:12px;opacity:.84}
+.actions{margin:24px 0 18px}
+button:disabled{cursor:default;opacity:.6}
+#output{min-height:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}
+#time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+#output canvas{height:35px}
+#guesses,#error{margin:10px 0 0;font-size:13px;overflow-wrap:anywhere}
+#library{border-top:1px solid var(--line);padding:25px 0}
+#library>div:first-child{flex-wrap:wrap;gap:7px 15px;margin-bottom:14px}
+h2{font-size:21px;margin:0}
+#empty{font-size:14px;margin:0 0 5px}
+#history .description{min-width:0;flex:auto}
+#history .description strong{text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:16px;letter-spacing:0}
+#history .listen{min-height:68px}
+#history .glyph{height:34px;width:34px}
+#history .reuse{flex:none}
+#history .track:last-child{border-bottom:0}
+#older{margin:12px 0}
+footer a:hover{text-decoration:underline}
+@media(max-width:940px){
+  .selector{gap:8px}
+  .selector button{padding-inline:13px}
+  #output{gap:8px}
+}
+@media(max-width:740px){
+  main{display:flex;flex-direction:column;align-items:stretch;padding:20px 0 28px}
+  .playlist{display:contents}
+  .sleeve img{width:68px;top:19px}
+  h1:lang(zh){height:auto;margin:7px 0 19px;font-size:25px}
+  .kicker{padding:0;gap:8px;width:calc(100% - 77px)}
+  .kicker span{display:none}
+  #engine{padding:7px;font-size:13px}
+  .samples{gap:7px 10px;margin:9px 0 17px}
+  .samples button{font-size:13px}
+  #emotions{gap:6px}
+  #emotions button{padding-block:9px}
+  #emotions strong{font-size:16px}
+  .selector{position:static;order:1;margin-top:18px}
+  .selector button{padding-inline:19px}
+  #accent{order:2}
+  .actions,#output,#guesses,#error{order:3}
+  .actions{margin:14px 0;gap:6px}
+  #all{min-width:0;padding-inline:16px}
+  .actions .text,#download{font-size:13px}
+  #output{flex-wrap:wrap;gap:6px}
+  #output canvas{min-width:25px}
+  #output #time{font-size:12px}
+  #library{padding-block:18px}
+  #library small{font-size:12px}
+}
+@media(max-width:390px){
+  #output canvas{flex:1 0 100%;order:1;height:28px}
+  #output{padding:9px 0;justify-content:space-between}
+  .selector button{padding-inline:13px}
+  .samples small{display:none}
+  #all{padding-inline:10px;font-size:14px}
+  #engine{max-width:47%}
+}

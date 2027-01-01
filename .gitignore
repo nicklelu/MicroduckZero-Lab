@@ -1,0 +1,23 @@
+.venv/
+/.env
+/.env.*
+!/.env.example
+.cache/
+__pycache__/
+.DS_Store
+*.onnx
+runs/
+model/assets/
+
+node_modules/
+
+# Local secrets, generated distributions and tooling
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+/dist/
+.pytest_cache/
+.coverage

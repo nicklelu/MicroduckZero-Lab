@@ -1,0 +1,9 @@
+{
+  "name": "microduck-zero-viewer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "license": "Apache-2.0"
+}

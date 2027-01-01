@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DuckVoice Zero · 英文自由试听</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="speak.css">
+<header>
+  <a class="brand" href="/" aria-label="Microduck Zero 实验室">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#192921"/><path d="M8 19h8v-4a8 8 0 0 1 16 0v4h4v4H25v3c0 4-4 6-9 6S6 28 6 22v-4Z" fill="#ffd553"/><circle cx="26" cy="14" r="2.3" fill="#192921"/></svg>Microduck Zero
+  </a>
+  <nav aria-label="试听模式">
+    <a href="/?voice" aria-current="page">自由试听</a>
+    <a href="/?voice&amp;songs">唱歌</a>
+    <a href="/?voice&amp;compare">情绪对照</a>
+    <a href="/?voice&amp;versions">版本对比</a>
+    <a href="/?voice&amp;blind">盲听测试</a>
+  </nav>
+  <a id="lab" href="/">返回实验室 <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <div class="sleeve">
+    <img src="cover.svg" alt="戴着深绿耳机的小鸭" width="460" height="460">
+    <div class="selector">
+      <strong>鸭子口音 <output for="accent" id="amount">65%</output></strong>
+      <div role="group" aria-label="鸭子口音强度">
+        <button data-tone="light" aria-pressed="false">轻</button>
+        <button data-tone="duck" aria-pressed="true">标准</button>
+        <button data-tone="bold" aria-pressed="false">浓</button>
+      </div>
+    </div>
+    <input type="range" id="accent" aria-label="鸭子口音强度百分比" min="0" max="100" value="65">
+  </div>
+  <div class="playlist">
+    <div class="kicker">DuckVoice Zero <span>自由试听</span>
+      <select id="engine" aria-label="英文合成版本" disabled><option>载入版本…</option></select>
+    </div>
+    <h1><label for="text">让小鸭说英语</label></h1>
+    <div class="editor">
+      <textarea id="text" rows="3" maxlength="120" lang="en" spellcheck="false" autocomplete="off"
+        aria-describedby="hint" placeholder="Type something in English…">Hello, how are you?</textarea>
+      <div><span id="hint">英文和常用标点，数字逐位读</span><span id="count"></span></div>
+    </div>
+    <div class="samples" role="group" aria-label="示例台词">
+      <small>试试</small><button lang="en">Hello, little duck!</button>
+      <button lang="en">Let's play!</button><button lang="en">Good night.</button>
+    </div>
+    <div id="emotions" role="group" aria-label="选择情绪">
+      <button data-mood="excited" aria-pressed="false"><strong>兴奋</strong><small>轻快双鸣</small></button>
+      <button data-mood="curious" aria-pressed="true"><strong>好奇</strong><small>尾音上扬</small></button>
+      <button data-mood="sad" aria-pressed="false"><strong>委屈</strong><small>轻颤哽咽</small></button>
+      <button data-mood="sleepy" aria-pressed="false"><strong>困倦</strong><small>拖长轻叹</small></button>
+    </div>
+    <div class="actions">
+      <button id="all" disabled><span class="glyph"></span><span id="verb">合成试听</span></button>
+      <button class="text" id="moods" disabled>连听四种情绪</button>
+      <button class="text" id="engines" disabled>逐版连听</button>
+    </div>
+    <div id="output">
+      <span id="state" role="status">正在加载本机版本…</span>
+      <canvas aria-hidden="true"></canvas>
+      <span id="time"></span>
+      <a id="download" hidden download>下载 WAV ↓</a>
+    </div>
+    <p id="guesses" hidden></p>
+    <p id="error" role="alert" hidden></p>
+  </div>
+</main>
+<section id="library" aria-label="本机试听记录">
+  <div><h2>试听记录</h2><small id="storage">输入和音频只保存在本浏览器</small></div>
+  <p id="empty">试听后可在这里重听，或用相同设置再说一句。</p>
+  <div id="history"></div>
+  <button class="text" id="older" hidden>更早的记录 ↓</button>
+</section>
+<template id="entry">
+  <div class="track">
+    <button class="listen"><span class="glyph"></span>
+      <span class="description"><strong lang="en" translate="no"></strong><small></small></span>
+    </button>
+    <button class="text reuse">载入设置</button>
+  </div>
+</template>
+<footer>
+  <span>纯 C99 本机合成 · 无神经网络，无录音采样</span>
+  <a href="/?voice&amp;versions">V1 至 V12 仅支持固定台词，去对比 ↗</a>
+</footer>
+<audio id="audio" preload="none"></audio>
+<script src="waveform.js"></script>
+<script src="speak.js"></script>
+</html>

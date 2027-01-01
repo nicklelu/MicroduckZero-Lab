@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DuckVoice Zero · 情绪试听</title>
+<link rel="icon" href="cover.svg">
+<link rel="stylesheet" href="player.css">
+<header>
+  <a class="brand" href="/" aria-label="Microduck Zero 实验室">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#192921"/><path d="M8 19h8v-4a8 8 0 0 1 16 0v4h4v4H25v3c0 4-4 6-9 6S6 28 6 22v-4Z" fill="#ffd553"/><circle cx="26" cy="14" r="2.3" fill="#192921"/></svg>Microduck Zero
+  </a>
+  <nav aria-label="试听模式">
+    <a id="custom" href="/?voice">自由试听</a>
+    <a id="songs" href="/?voice&amp;songs">唱歌</a>
+    <button id="compare" aria-pressed="true">情绪对照</button>
+    <button id="versions" aria-pressed="false" hidden>版本对比</button>
+    <button id="blind" aria-pressed="false">盲听测试</button>
+  </nav>
+  <a id="lab" href="/">返回实验室 <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+  <div class="sleeve">
+    <img src="cover.svg" alt="戴着深绿耳机的小鸭" width="460" height="460">
+    <div class="selector">
+      <strong>鸭子口音</strong>
+      <div role="group" aria-label="鸭子口音强度">
+        <button data-tone="light" aria-pressed="false">轻</button>
+        <button data-tone="duck" aria-pressed="true">标准</button>
+        <button data-tone="bold" aria-pressed="false">浓</button>
+      </div>
+    </div>
+  </div>
+  <div class="playlist">
+    <div class="kicker">DuckVoice Zero <span>英语试听</span></div>
+    <h1 id="phrase" lang="en"></h1>
+    <div id="pair" hidden>
+      <label><strong>A</strong><select id="takeA" aria-label="选择版本 A"></select></label>
+      <button id="swap" aria-label="交换两个版本" title="交换两个版本">⇄</button>
+      <label><strong>B</strong><select id="takeB" aria-label="选择版本 B"></select></label>
+    </div>
+    <div class="actions">
+      <button id="all"><span class="glyph"></span><span id="verb">全部播放</span></button>
+      <a id="download" href="four-moods.wav" download>下载标准版合集 ↓</a>
+      <button class="text" id="shuffle" hidden>重新打乱</button>
+      <span id="pairHint" hidden>同一情绪，先听 A 再听 B</span>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div id="tracks"></div>
+    <div id="quiz" hidden>
+      <label for="answer">听到的英文</label>
+      <input id="answer" lang="en" type="text" autocomplete="off" spellcheck="false" placeholder="可以只猜情绪">
+      <button id="reveal">揭晓答案</button>
+    </div>
+    <p id="result" role="status" hidden></p>
+    <span id="status" class="sr" role="status"></span>
+  </div>
+</main>
+<footer>
+  <span>纯 C99 离线合成 · 无神经网络，无录音采样</span>
+  <span>24 kHz　16 bit　单声道 WAV</span>
+</footer>
+<template id="row">
+  <div class="track">
+    <button class="listen">
+      <span class="glyph"></span>
+      <span class="description"><strong></strong><small></small></span>
+      <canvas aria-hidden="true"></canvas>
+      <span class="duration"></span>
+    </button>
+    <a class="save" download><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 1 1 1h14q1 0 1-1v-3"/></svg></a>
+    <select hidden><option value="">猜情绪</option></select>
+  </div>
+</template>
+<template id="pairRow">
+  <div class="duet">
+    <strong></strong>
+    <button class="listen"><span class="glyph"></span><b></b><canvas aria-hidden="true"></canvas></button>
+    <button class="listen"><span class="glyph"></span><b></b><canvas aria-hidden="true"></canvas></button>
+    <button class="both">连听</button>
+  </div>
+</template>
+<audio id="audio" preload="none"></audio>
+<script src="waveform.js"></script>
+<script src="player.js"></script>
+</html>

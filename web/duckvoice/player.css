@@ -1,0 +1,138 @@
+:root{--ink:#16392f;--pine:#165741;--muted:#586d61;--line:#d8ded4;--paper:#fbfaf4;--sun:#ffcf4b;font:15px "Avenir Next","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1080px,92%)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:none;padding:0}
+button,a,select{cursor:pointer;touch-action:manipulation}
+:is(button,a,select,input):focus-visible{outline:3px solid #1d885e;outline-offset:3px}
+[hidden]{display:none!important}
+header,.brand,nav,footer,.actions,.track,.listen,.selector,.selector div,#quiz,.save,#all,.kicker{display:flex;align-items:center}
+header,footer,.selector{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line)}
+.brand{gap:10px;font-weight:750;font-size:19px;letter-spacing:-.7px}
+#lab{font-size:14px;font-weight:600;text-align:right;min-width:183px}
+#lab span{font-size:18px;margin-left:5px}
+#lab:hover,#download:hover,.text:hover{text-decoration:underline;text-underline-offset:4px}
+nav,.selector div{padding:4px;border-radius:24px;background:#e9eee6}
+nav :is(button,a),.selector button{font-size:14px;line-height:1;font-weight:600;border-radius:24px;padding:11px 21px}
+nav a[aria-current],[aria-pressed=true],#all,#reveal{color:var(--paper);background:var(--ink)}
+nav a:not([aria-current]):hover,button[aria-pressed=false]:hover{background:#dce4da}
+main{display:grid;grid-template-columns:39fr 55fr;gap:6%;padding:clamp(42px,8vh,94px) 0;align-items:center}
+.sleeve img{width:100%;display:block;height:auto;border-radius:18px}
+.selector{gap:14px;margin-top:20px}
+.selector strong{font-size:16px}
+.selector button{padding-inline:clamp(17px,2.2vw,30px)}
+.playlist{min-width:0}
+.kicker{gap:12px;font-weight:750;font-size:17px;letter-spacing:-.5px;color:var(--pine)}
+.kicker span{letter-spacing:.14em;font-size:12px;padding-left:12px;border-left:1px solid #a5b7aa}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;font-weight:700;font-style:italic;font-size:clamp(37px,5.5vw,72px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 23px}
+h1:lang(zh){font-size:clamp(27px,4vw,50px);letter-spacing:0;font-style:normal}
+.actions{gap:22px;margin-bottom:24px}
+#all,#reveal{padding:0 21px;min-height:44px;border-radius:26px;gap:9px;font-weight:650}
+#all{min-width:128px;justify-content:center}
+#all:hover,#reveal:hover{background:var(--pine)}
+#download,.text{color:var(--pine);font-size:14px;font-weight:550}
+.track{border-top:1px solid var(--line);gap:12px}
+.track:last-child{border-bottom:1px solid var(--line)}
+.blind .duration{display:none}
+.listen{gap:16px;min-height:81px;text-align:left;flex:1;min-width:0}
+.glyph{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e5ede3;flex:none}
+.glyph:before{content:"";width:13px;height:15px;clip-path:polygon(12% 0,100% 50%,12% 100%);background:currentColor}
+.listen:hover .glyph,.playing .glyph{background:var(--sun)}
+#all .glyph{background:none;width:16px;height:16px}
+.playing .glyph:before{clip-path:none;width:12px;height:12px;border-radius:2px}
+.description{width:113px;flex:none}
+.description strong{display:block;font-size:18px;letter-spacing:.03em}
+.description small{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+canvas{flex:1;min-width:0;height:46px;width:0}
+.duration{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;font-weight:550}
+.save{width:40px;height:44px;justify-content:center;color:var(--muted)}
+.save:hover{color:var(--pine);background:#e5ede3;border-radius:30px}
+select,input{border:1px solid #bdcbbf;border-radius:9px;background:var(--paper);font-size:14px;padding:9px}
+#quiz{gap:12px;margin-top:20px;font-size:14px}
+#answer{flex:1;min-width:60px}
+#result{color:var(--pine);overflow-wrap:anywhere}
+#error{color:#a23407}
+footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:13px}
+.sr{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+@media(max-width:930px){
+  nav :is(button,a){padding-inline:12px}
+  #lab{min-width:auto}
+  main{grid-template-columns:35fr 60fr;gap:5%}
+  .selector{flex-wrap:wrap}
+  .selector button{padding:10px 15px}
+  .listen{min-height:73px;gap:10px}
+  .description{width:98px}
+  .track{gap:5px}
+  #quiz{flex-wrap:wrap}
+  #quiz label{width:100%}
+}
+@media(max-width:740px){
+  body{width:min(92%,550px)}
+  header{height:68px}
+  nav :is(button,a){font-size:13px;padding:10px 12px}
+  .brand{font-size:16px;gap:7px}
+  .brand svg{width:27px}
+  #lab{display:none}
+  main{display:block;padding:26px 0 28px;position:relative}
+  .sleeve{display:contents}
+  .sleeve img{width:22%;position:absolute;right:0;top:25px;border-radius:11px}
+  .selector{position:absolute;top:clamp(116px,25vw,142px);width:100%;margin:0}
+  .selector strong{font-size:14px}
+  .selector button{font-size:13px;padding:9px 20px}
+  .kicker{padding-top:6px;font-size:15px}
+  h1,h1:lang(zh){font-size:clamp(23px,8vw,44px);line-height:1.2;height:clamp(44px,15vw,75px);margin:8px 0 67px}
+  h1:lang(zh){font-size:6vw}
+  .actions{margin-bottom:15px;justify-content:space-between}
+  .listen{min-height:72px}
+  .glyph{width:36px;height:36px}
+  .description{width:85px}
+  .description small{font-size:11px}
+  .description strong{font-size:16px}
+  .duration{font-size:12px}
+  .save{width:33px}
+  footer{display:grid;gap:7px;font-size:12px}
+  #quiz input,select{font-size:16px}
+}
+@media(max-width:370px){
+  .brand{font-size:14px}
+  nav :is(button,a){padding:10px 8px}
+  .duration{display:none}
+}
+
+/* Keep both versions of a mood on one row, even on narrow screens. */
+#pair{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:22px}
+#pair label{display:flex;gap:9px;align-items:center;min-width:0}
+#pair strong,.duet b{font-weight:750;color:var(--pine)}
+#pair select{min-width:0;width:100%;height:42px;background:#f3f5ec}
+#swap{font-size:24px;border-radius:50%;height:40px;color:var(--pine)}
+#swap:hover,.both:hover{background:#e5ede3}
+#pairHint{font-size:14px;color:var(--muted)}
+.duet{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(0,1fr) 56px;gap:16px;align-items:center;border-top:1px solid var(--line)}
+.duet:last-child{border-bottom:1px solid var(--line)}
+.duet .listen{gap:9px;min-height:78px}
+.duet strong{font-size:17px}
+.duet .glyph{height:34px;width:34px}
+.duet .glyph:before{width:11px;height:13px}
+.duet canvas{height:38px}
+.both{font-size:14px;color:var(--pine);font-weight:600;border:1px solid #b2c5b6;border-radius:24px;min-height:36px}
+.both.running{color:var(--paper);background:var(--pine)}
+@media(max-width:930px){
+  .duet{gap:10px;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 54px}
+  #pair{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:2px}
+  #pair label{gap:5px}
+}
+@media(max-width:740px){
+  header{flex-wrap:wrap;justify-content:center;gap:6px;height:auto;padding:14px 0}
+  nav{width:100%;max-width:390px}
+  nav :is(button,a){flex:1;white-space:nowrap;padding-inline:4px}
+  .brand{margin-bottom:5px}
+  #pair select{padding:5px;font-size:13px}
+  #pairHint{font-size:12px}
+  .duet .listen{min-height:68px;gap:5px}
+  .duet .glyph{width:30px;height:30px}
+  .duet{gap:7px;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 51px}
+  .duet strong{font-size:15px}
+  .actions{gap:10px}
+}

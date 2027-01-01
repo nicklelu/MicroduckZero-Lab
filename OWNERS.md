@@ -1,0 +1,71 @@
+# I have a Microduck. Where do I start?
+
+Use this project to **see what a move looks like, compare two controllers, and try commands on a simulated duck**. Nothing in this guide pairs with, writes to or moves your physical Microduck. You can leave it switched off. Your robot’s firmware and controller settings stay unchanged.
+
+| I want to… | Start here |
+| --- | --- |
+| Try a movement before working with hardware | [Play the recorded demo](#play-the-recorded-demo) |
+| Try my own steering input | [Drive with a keyboard or gamepad](#drive-with-a-keyboard-or-gamepad) |
+| Hear or save a duck voice | [Speak and sing](#speak-and-sing) |
+| Pair a pad or operate my physical robot | [Official owner instructions](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md) |
+| Integrate a controller into a robot | [What is missing on hardware](#what-is-missing-on-hardware) |
+
+## Play the recorded demo
+
+1. [Download the ZIP](https://github.com/nicklelu/MicroduckZero-Lab/archive/refs/heads/main.zip) and extract it. Open the extracted folder and find `start.py`, `model` and `training_history`. Keep them together.
+2. Open a terminal in that folder. On macOS, type `cd` followed by a space, drag the folder into Terminal and press Return. On Linux, use **Open in Terminal**. On Windows, open the folder in Explorer, type `powershell` in its address bar and press Enter.
+3. Run `python3 --version` (Windows: `py -3 --version`) and `curl --version` (Windows: `curl.exe --version`). If needed, [install Python 3.10 or newer](https://www.python.org/downloads/) and [curl](https://curl.se/download.html) first. The recorded demo uses Python’s standard library. The full simulator instructions below target macOS and Linux.
+4. Run **`python3 start.py`** or **`py -3 start.py`**. The first run downloads meshes from Pollen Robotics and the locked Three.js package from npm. Later runs use local copies. No cloud account, Python packages or gamepad are needed.
+5. A browser should show **Happy Hop** and a green **Recorded simulation** banner. The five-second clip starts automatically. Look for two jumps. Drag to rotate, scroll to zoom or scrub the timeline. Choose **Side** and **0.5×**, then press play to see both feet leave the floor.
+6. Keep the terminal open. To finish, press Ctrl+C in the terminal. Run the same command to return. For Chinese, use `python3 start.py --lang zh`.
+
+### Read your first result
+
+Keep **No push** and **Run 1** selected. Under **Matched versions**, click **Previous** and **Enhanced** in turn. Both show two jumps and three successful runs. The enhanced duck rises **14.4 mm** compared with **10.4 mm** previously. Its peak tilt also increases from **16.17° to 17.00°**. This is how to spot a trade-off even when both versions pass. Change **Run 1** to **Run 2** or **Run 3** to inspect the individual attempts.
+
+### Three things worth trying
+
+- Open [the motion gallery](http://127.0.0.1:8765/?lab&lang=en#routines) and choose a spin or bow. **Enhanced** and **Previous** compare two Zero versions. The earlier trials include failed attempts.
+- Open [the two-metre sprint](http://127.0.0.1:8765/?gait&lang=en). Compare the controllers at the same speed setting in the player. Change playback speed to slow down the recording, without changing measured times. Look at lateral drift and stopping as well as arrival time.
+- Open [getting up from the back](http://127.0.0.1:8765/?lab&lang=en#demo-zero-back-0). Pick one starting position and switch between the three runs. A group passes only when all three pass. Zero must stand on its first attempt. Official comparisons are local simulations using reference policies, not certification from Pollen Robotics.
+
+These links use the default port. A replay shows a previously saved experiment. Switching views never starts training. To change the input, start a live session below.
+
+## Drive with a keyboard or gamepad
+
+Stop the recorded demo with Ctrl+C. Follow the [live setup instructions](README.md#make-the-simulated-duck-respond) once on macOS or Linux. On later visits, start the live lab from the project folder.
+
+```sh
+.venv/bin/python watch.py --behaviors
+```
+
+1. Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). The initial benchmarks take time. Wait for results and a loaded duck.
+2. Connect a gamepad to the computer or use the keyboard. Keep the browser tab focused. Choose **Record gamepad · 2.5 s**. Hold W for about a second, release and wait.
+3. Use W/S for forward and backward, A/D for sideways travel, Q/E for turning. A pad uses the left stick for travel and right stick for turning. The browser records **2.5 seconds**, then runs a simulation and shows a replay. The commands never reach your physical robot.
+4. To compare the optional downloaded policies, follow [the separate Alpha setup](GUIDE.md#从新检出的仓库启动). Use `--rerun` to request a new batch if a complete local run already exists. New experiments create new archives.
+
+## Speak and sing
+
+Open [Voice](http://127.0.0.1:8765/?voice&compare&lang=en) while the lab is running. Play the emotion samples, then choose **Songs**. **Save WAV** downloads the selected audio to your computer. To hear your own line, install a C compiler named `cc`, choose **Custom**, type a short English phrase such as “Hello, little duck!” and change the mood or accent. The browser can retain audition history locally. A WAV download stays on your computer. To try the four moods without a compiler, return to [the recorded samples](http://127.0.0.1:8765/?voice&compare&lang=en).
+
+## What is missing on hardware
+
+There is no Microduck firmware image, BLE pairing, servo-bus adapter or device installer in this repository. For the stock robot see [Pollen’s gamepad guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md) and [official architecture](https://github.com/pollen-robotics/microduck/blob/main/docs/design/architecture.md).
+
+For developers, [zero.h](components/microduck_zero/zero.h) takes fourteen joint angles in radians, angular velocity, a body-frame gravity vector and starting-frame odometry. The simulator supplies those values every 20 ms. The outputs are uncalibrated target angles. A real integration needs sensor and odometry adapters, verified joint order, directions and zero points, hardware limits, timing checks and an independent stop mechanism. Do not send simulation targets directly to actuators. The [ESP-IDF component](components/microduck_zero/CMakeLists.txt) is a library. Cross-compiling objects does not validate real-time operation or a particular robot.
+
+## Troubleshooting
+
+| Symptom | Try this |
+| --- | --- |
+| Cannot find start.py | Open the extracted project folder, not the ZIP or its parent. |
+| Address already in use | Run `python3 start.py --port 8768` and use the URL printed by that process. |
+| Browser didn’t open | Copy the complete printed link into a browser on the same computer. |
+| Blank 3D view | Use a WebGL 2 browser and check that the initial downloads finished. Run the command again to verify the cached meshes. |
+| A download or checksum fails | Check connectivity to GitHub and npm. Keep verification enabled. For a repeatable failure, report the filename and error. |
+| No driving or rerun button | You are viewing a recorded session. Follow the live simulation steps above. |
+| Duck stands still during a drive | Click **Record gamepad** first, then press W while recording. Keep the tab in front. For a pad, press a button once so the browser detects it. |
+| Speech generation fails | Try a recorded sample, then check `cc --version`. Custom speech needs a compiler. |
+| Archive integrity error | Keep the files unchanged. Extract a fresh copy in a separate folder and report the batch ID. |
+
+If you need help, include your OS, Python version, browser, which mode you used and what you expected. Remove personal paths and credentials first.
