@@ -27,7 +27,11 @@ jobs:
           path.chmod(0o700)
           PY
           ./microduck-zero-aarch64 version
-          ./microduck-zero-aarch64 list
+          ./microduck-zero-aarch64 list | tee capabilities.txt
+          grep -q '^Stock actions:' capabilities.txt
+          # Neither a missing daemon nor redirected stdin may request a motion.
+          if ./microduck-zero-aarch64 stock list; then exit 1; fi
+          if ./microduck-zero-aarch64 stock do running --live; then exit 1; fi
           ./microduck-zero-aarch64 --pcm say curious 'Hello, little duck!' > hello.raw
           test "$(wc -c < hello.raw)" -gt 48000
           ./microduck-zero-aarch64 --pcm sing orbit > orbit.raw
@@ -64,11 +68,29 @@ jobs:
       - name: Compile with the original Cargo lock and daemon types
         run: |
           rsync -a --exclude=.git upstream/ "$RUNNER_TEMP/robot/"
-          python3 runtime/prepare_robotd.py "$RUNNER_TEMP/robot"
+          make -C runtime CC=clang ../.cache/runtime/client-test
           cd "$RUNNER_TEMP/robot"
           # Disposable link test only. No upstream songs in this checkout or the release.
           # Include macros in the unrelated chorale module require files to exist.
           mkdir -p sounds/scores
           touch sounds/scores/{wistful.duckscore,outer_wilds.mid,duck_strut.mid}
+          cargo build --locked -p robotd
+          file target/debug/robotd | grep aarch64
+      - name: Check the stock daemon without a robot or a motion policy
+        run: |
+          export MZ_TEST_STOCK="$RUNNER_TEMP/stock.sock"
+          "$RUNNER_TEMP/robot/target/debug/robotd" --fake --no-policy --socket "$MZ_TEST_STOCK" &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..50}; do
+            if test -S "$MZ_TEST_STOCK"; then break; fi
+            sleep .1
+          done
+          .cache/runtime/client-test stock list
+          if .cache/runtime/client-test stock check running; then exit 1; fi
+      - name: Link the separate developer adapter
+        run: |
+          python3 runtime/prepare_robotd.py "$RUNNER_TEMP/robot"
+          cd "$RUNNER_TEMP/robot"
           cargo build --locked -p robotd
           file target/debug/robotd | grep aarch64

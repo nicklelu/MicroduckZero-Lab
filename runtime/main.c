@@ -1,5 +1,5 @@
-/* Native user-space runtime. The only output devices are aplay and a local
- * request socket. The client never sends joint targets or opens the bus. */
+/* Native user-space runtime. The only output devices are aplay and local
+ * request sockets. The client never sends joint targets or opens the bus. */
 #define _POSIX_C_SOURCE 200809L
 #include <errno.h>
 #include <math.h>
@@ -14,6 +14,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include "actions.h"
+#include "stock.h"
 #include "duckvoice.h"
 
 static const char *const motions[]=MZ_NAMES;
@@ -22,10 +23,11 @@ static const char *const moods[]={"excited","curious","sad","sleepy"};
 static int help(void)
 {
     puts("Microduck Zero Runtime " MZ_VERSION "\n"
+         "  stock list | stock status | stock check NAME | stock do NAME --live\n"
+         "  shadow ACTION | run ACTION --live  (native Zero needs integrated robotd)\n"
          "  doctor | status | restore | list | version\n"
          "  say MOOD \"English phrase\" [accent 0..100]\n"
          "  sing SONG\n"
-         "  shadow ACTION | run ACTION --live  (requires integrated robotd)\n"
          "  Use --pcm before say or sing for 48 kHz mono signed 16-bit LE stdout.");
     return 2;
 }
@@ -141,8 +143,8 @@ static int request(char op, int doctor)
 {
     int fd=connect_local();
     if (fd<0) {
-        puts("Zero bridge unavailable. No motor command sent. Check robotctl health.\n"
-             "Stock firmware supports Zero audio only. No controller setting was changed.");
+        puts("Native Zero bridge unavailable (expected on stock firmware). No bridge command sent.\n"
+             "For installed skills use stock list. No controller setting was changed.");
         return doctor ? 0 : 3;
     }
     if (write(fd,&op,1)!=1) return 3;
@@ -187,25 +189,31 @@ int main(int argc,char **argv)
     if (argc<2) return help();
     const char *cmd=argv[1];
     if (argc==2 && !strcmp(cmd,"version")) { puts(MZ_VERSION); return 0; }
+    if (!strcmp(cmd,"stock")) return mz_stock(argc-2,argv+2);
     if (argc==2 && !strcmp(cmd,"list")) {
+        puts("Stock actions: use stock list on the duck to discover installed skills.");
+        printf("Native Zero actions (developer bridge):");
+        for (int i=0;i<MZ_COUNT;i++) printf(" %s",motions[i]);
+        puts("");
         printf("Speech:");
         for (int i=0;i<4;i++) printf(" %s",moods[i]);
         printf("\nSongs:");
         for (int i=0;i<DUCKVOICE_SONGS;i++) printf(" %s",duckvoice_song_id((duckvoice_tune)i));
-        printf("\nBridge actions:");
-        for (int i=0;i<MZ_COUNT;i++) printf(" %s",motions[i]);
         puts(""); return 0;
     }
     if (argc==2 && !strcmp(cmd,"doctor")) {
-        printf("Microduck Zero " MZ_VERSION "\nSpeaker device: %s\n",speaker());
+        puts("Microduck Zero " MZ_VERSION);
+        char *list[]={"list"};
+        int stock=mz_stock(1,list);
+        int r=request('?',1);
+        printf("Speaker device: %s\n",speaker());
         fflush(stdout);
         pid_t child=fork();
         if (child==0) { execlp("aplay","aplay","-l",(char*)NULL); _exit(127); }
         int status;
         int bad=child<0 || waitpid(child,&status,0)!=child || !WIFEXITED(status) || WEXITSTATUS(status);
         if (bad) fputs("Cannot list playback devices. Check aplay -l.\n",stderr);
-        int r=request('?',1);
-        return bad?1:r;
+        return bad?1:(stock?stock:r);
     }
     if (argc==2 && !strcmp(cmd,"status")) return request('?',0);
     if (argc==2 && !strcmp(cmd,"restore")) return request('!',0);
