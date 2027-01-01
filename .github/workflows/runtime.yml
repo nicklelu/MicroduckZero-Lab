@@ -66,4 +66,8 @@ jobs:
           rsync -a --exclude=.git upstream/ "$RUNNER_TEMP/robot/"
           python3 runtime/prepare_robotd.py "$RUNNER_TEMP/robot"
           cd "$RUNNER_TEMP/robot"
+          # Type-check only. No upstream songs in this checkout or the release.
+          # Include macros in the unrelated chorale module require files to exist.
+          mkdir -p sounds/scores
+          touch sounds/scores/{wistful.duckscore,outer_wilds.mid,duck_strut.mid}
           cargo check --locked -p robotd
