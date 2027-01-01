@@ -1,10 +1,12 @@
 # Microduck Zero Lab
 
-[Owner’s guide](OWNERS.md) · [中文快速开始](#中文快速开始) · [Experiment manual](GUIDE.md) · [Contributing](CONTRIBUTING.md)
+[Install on a duck](runtime/README.md) · [Owner’s guide](OWNERS.md) · [中文快速开始](#中文快速开始) · [Experiment manual](GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
 Make a simulated Microduck run, hop and recover from a fall. Give it an English phrase to say in four moods or hear it sing in “qua” syllables. The browser lab lets you slow down a landing, compare controllers and inspect each recorded attempt. The motion controller and voice synthesizer run in portable C99 without neural networks.
 
-**Already own a Microduck?** Leave it disconnected. Everything below runs on your computer. This independent project includes no installer, radio link or motor driver for the physical robot. For pairing and driving your real duck, use [Pollen Robotics’ owner guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/cheatsheet.md).
+**Already own a Microduck?** [Install Microduck Zero Runtime](runtime/README.md) to try English speech and four songs on a compatible Linux ARM64 duck. The [preview release](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.1) includes a ready-to-run client and SHA-256 checksums. Your official controls stay in place.
+
+Physical running and actions require the [optional signed development integration](runtime/INTEGRATION.md). They are disabled by default. No physical duck has been tested yet. The browser lab below runs entirely on your computer.
 
 ## See your first hop
 
@@ -59,6 +61,8 @@ In the recorded flat-ground simulation on Apple silicon, sprint round 251 reache
 Run `make test-c` for the standalone controller and voice tests. After installing the development dependencies above, run `make check PYTHON=.venv/bin/python`. See [the experiment ledger](GUIDE.md#训练档案), [tuning notes](TUNING.md), [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md). Sealed batches are append-only. The source download includes 46 sealed batches for the demo. Each new simulation is saved separately. Some historical tuning notes describe trials outside this public collection.
 
 ## 中文快速开始
+
+实机用户可查看 [Zero Runtime 安装与卸载指南](runtime/README.md) 并下载 [ARM64 预览版和校验文件](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.1)。在支持 SSH 和音频播放的原厂系统上，可尝试四种情绪的英语和四首歌曲，官方控制器保持不变。跑步和动作需要授权开发机与签名版控制服务，默认关闭。尚未完成实机验证。
 
 解压项目，在包含 `start.py` 的目录运行 `python3 start.py --lang zh`。首次启动会联网下载模型网格和网页依赖，浏览器打开「开心跳跃」。也可以切到「步态实验」比较冲刺与稳走，或在「语音试听」听四种情绪。终端按 Ctrl+C 关闭。整个过程在电脑上完成，不会连接、刷写或控制实体小鸭。
 

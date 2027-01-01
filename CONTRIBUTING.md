@@ -18,6 +18,10 @@ CC=clang .venv/bin/python -m unittest -v test_experiments
 
 The initial Ubuntu run failed sprint pushes at 3.60 s (sideL) and 3.62 s (sideR), walking pushes at 8.30 s (back) and 8.14 s (sideR), and the unperturbed walking yaw target. The exact cause of the divergence is open. Report your OS, architecture, Python, MuJoCo, NumPy and compiler versions with repeat measurements. Keep the original thresholds and saved trials intact.
 
+## Runtime
+
+For client, installer or bridge changes, run `make -C runtime all test` and `.venv/bin/python runtime/test_motion.py` after setup. See the [integration guide](runtime/INTEGRATION.md) for the Rust toolchain, pinned daemon and limits of the simulated checks. Keep stock controls available, live actions off by default and release checksums aligned with the exact distributed client. Never include a private signing key or a locally built daemon in a release.
+
 ## Motion and sound
 
 - Keep the controller and voice runtime in portable C99 with fixed-size state and explicit timing. Put host I/O, training, downloads and simulation in the adapters. Keep neural reference policies out of Zero’s runtime.

@@ -10,6 +10,10 @@ Microduck Zero is independent of Pollen Robotics. The [project license](LICENSE)
 | Web viewer | [Three.js](https://github.com/mrdoob/three/blob/r180/LICENSE), MIT. Installed with npm or fetched by the launcher using the same [package lock](package-lock.json). The launcher retains its LICENSE alongside the files. |
 | Host dependencies | [MuJoCo](https://github.com/google-deepmind/mujoco), [NumPy](https://github.com/numpy/numpy) and optional [ONNX Runtime](https://github.com/microsoft/onnxruntime) are installed separately. Their licenses ship with their packages. |
 
+## Linux ARM64 preview
+
+The [client](runtime/README.md) is built with Zig 0.14.1 and statically links musl. See [the distributed notices](runtime/RUNTIME-NOTICES.txt). Pollen’s duckctl, ALSA aplay and robotd are separate tools. The optional adapter works with a developer’s own checkout of [Pollen’s software](https://github.com/pollen-robotics/microduck/tree/40f02ee9a4d21d5dd97a4194ff83a688341cf137). The download contains no Pollen firmware.
+
 ## DuckVoice
 
 Speech samples are generated with the C99 synthesizer. The public songbook uses the project’s original Duck in Orbit and single-voice settings of three historical scores. [Score references and editions](GUIDE.md#经典与原创) identify the sources for Mozart, Beethoven and Brahms. No third-party recordings are included. The Apache license does not grant rights to film or cartoon music, names, brands or optional local songbooks.

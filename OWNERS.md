@@ -1,9 +1,10 @@
 # I have a Microduck. Where do I start?
 
-Use this project to **see what a move looks like, compare two controllers, and try commands on a simulated duck**. Nothing in this guide pairs with, writes to or moves your physical Microduck. You can leave it switched off. Your robot’s firmware and controller settings stay unchanged.
+To hear your own duck, follow the [Runtime installation guide](runtime/README.md). For a first look at the movements, leave the duck switched off and use the browser lab. The lab runs on your computer and sends no commands to the robot.
 
 | I want to… | Start here |
 | --- | --- |
+| Install speech and songs or return to official control | [Install and remove the ARM64 preview](runtime/README.md) |
 | Try a movement before working with hardware | [Play the recorded demo](#play-the-recorded-demo) |
 | Try my own steering input | [Drive with a keyboard or gamepad](#drive-with-a-keyboard-or-gamepad) |
 | Hear or save a duck voice | [Speak and sing](#speak-and-sing) |
@@ -50,9 +51,9 @@ Open [Voice](http://127.0.0.1:8765/?voice&compare&lang=en) while the lab is runn
 
 ## What is missing on hardware
 
-There is no Microduck firmware image, BLE pairing, servo-bus adapter or device installer in this repository. For the stock robot see [Pollen’s gamepad guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md) and [official architecture](https://github.com/pollen-robotics/microduck/blob/main/docs/design/architecture.md).
+The stock duck can run the [audio client](runtime/README.md) with owner SSH and playback access. Running and actions need a [developer integration](runtime/INTEGRATION.md) inside Pollen’s robotd. The preview provides the source and an opt-in handoff mechanism. It comes without a signed daemon image, and no motion has been tested on a physical duck. Use [Pollen’s gamepad guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md) for stock driving.
 
-For developers, [zero.h](components/microduck_zero/zero.h) takes fourteen joint angles in radians, angular velocity, a body-frame gravity vector and starting-frame odometry. The simulator supplies those values every 20 ms. The outputs are uncalibrated target angles. A real integration needs sensor and odometry adapters, verified joint order, directions and zero points, hardware limits, timing checks and an independent stop mechanism. Do not send simulation targets directly to actuators. The [ESP-IDF component](components/microduck_zero/CMakeLists.txt) is a library. Cross-compiling objects does not validate real-time operation or a particular robot.
+Real deployment still needs verified calibration, odometry, timing, hardware limits and independent stopping. Keep simulation targets off the servo bus. The [ESP-IDF component](components/microduck_zero/CMakeLists.txt) is a library. This Linux ARM64 download cannot run on an ESP32.
 
 ## Troubleshooting
 

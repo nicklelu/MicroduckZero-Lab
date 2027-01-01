@@ -2,7 +2,7 @@
 
 用 C99 控制 Microduck，用 Python 和 CPU 版 MuJoCo 做仿真、优化和测试。Zero 每秒读取 50 次姿态、角速度和关节位置，以周期函数协调双腿，通过髋关节和踝关节反馈维持平衡。导航和停车使用仿真提供的朝向及全局位置。可选的 Alpha 对照单独加载 ONNX。
 
-[首次使用](README.md#中文快速开始) · [实机与仿真的区别](OWNERS.md)
+[首次使用](README.md#中文快速开始) · [实机与仿真的区别](OWNERS.md) · [实机语音安装与控制切换](runtime/README.md)
 
 ## 查看实验
 
