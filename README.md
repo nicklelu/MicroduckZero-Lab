@@ -96,15 +96,15 @@ Keep the terminal open. Press Ctrl+C there to stop. For a busy port, use `python
 
 ### What to try next
 
-The links open in your browser with no setup. For the interactive controls in the last column, keep `python3 start.py` running.
+Open any link on the left without installing anything. To try the controls on the right, run `python3 start.py`.
 
-| Open online | What to look for | In the local lab |
-| --- | --- | --- |
-| [Watch the sprint](https://nicklelu.github.io/MicroduckZero-Lab/#sprint) | Zero shortens its steps as it brakes at 2 m. | In **Gait**, compare Zero sprint, Zero walk and Official Alpha. |
-| [See a recovery](https://nicklelu.github.io/MicroduckZero-Lab/#back) | The duck rolls up from its back and regains its balance. | In **Motion replays**, select **Get up from the back**, pick a tilt and compare the three runs. |
-| [Hear four moods](https://nicklelu.github.io/MicroduckZero-Lab/#voice) | “One more time!” goes from excited to curious, sad and sleepy. | In **Voice → Emotions**, change the accent and replay the same phrase. |
-| [Play a song](https://nicklelu.github.io/MicroduckZero-Lab/#orbit) | Follow each “qua” in **Duck in Orbit**. [Open the WAV](https://nicklelu.github.io/MicroduckZero-Lab/#song) to save a copy. | In **Voice → Songs**, choose a track and select **Save WAV**. |
-| [Check a result](GUIDE.md#gait-results) | Compare 2 m times, sway and braking for each gait. | In **History**, open a batch to inspect its conditions, measurements and replays. |
+| Open online | Try in the local lab |
+| --- | --- |
+| [Watch the sprint](https://nicklelu.github.io/MicroduckZero-Lab/#sprint) | In **Gait**, compare how Zero sprint, Zero walk and Official Alpha brake after 2 m. |
+| [See a recovery](https://nicklelu.github.io/MicroduckZero-Lab/#back) | In **Motion replays**, pick a starting tilt for **Get up from the back** and compare all three runs. |
+| [Hear four moods](https://nicklelu.github.io/MicroduckZero-Lab/#voice) | In **Voice → Emotions**, change the accent and replay “One more time!” |
+| [Play a song](https://nicklelu.github.io/MicroduckZero-Lab/#orbit) | In **Voice → Songs**, choose **Duck in Orbit** or a classic and select **Save WAV**. |
+| [Check a result](GUIDE.md#gait-results) | In **History**, open a batch to inspect its conditions, measurements and replays. |
 
 ## Make the simulated duck respond
 
