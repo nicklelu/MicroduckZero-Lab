@@ -1,6 +1,6 @@
 # Microduck Zero Lab
 
-[**▶ Watch Zero vs. Alpha**](https://nicklelu.github.io/MicroduckZero-Lab/#race) · [Install on a duck](runtime/README.md) · [Owner’s guide](OWNERS.md) · [Quick start](#see-your-first-hop) · [Experiment manual (Chinese)](GUIDE.md) · [Contributing](CONTRIBUTING.md)
+[**▶ Watch Zero vs. Alpha**](https://nicklelu.github.io/MicroduckZero-Lab/#race) · [Install on a duck](runtime/README.md) · [Owner’s guide](OWNERS.md) · [Quick start](#see-your-first-hop) · [Experiment manual](GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
 Microduck Zero walks, runs, speaks and sings using portable C99 without neural networks. Try the [browser gallery](https://nicklelu.github.io/MicroduckZero-Lab/#highlights) without installing anything, or [open the local lab](#see-your-first-hop) to slow down a landing and inspect individual trials.
 
@@ -120,20 +120,17 @@ Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). Wait for the first si
 
 - [C99 controller](components/microduck_zero/zero.h) and [behaviors](components/microduck_zero/behavior.h) produce joint targets at 50 Hz from sensor and pose inputs. The [host adapter](policy.py) calls that same code in CPU MuJoCo.
 - [DuckVoice Zero](components/microduck_zero/duckvoice.h) generates 24 kHz mono PCM with rules, an English pronunciation dictionary and a formant synthesizer. The public songbook includes three historical melodies and **Duck in Orbit**.
-- The [motion experiments report (Chinese)](CAPABILITIES.md) compares seven capability families. Optional ONNX models serve only as comparison baselines. The replay demo includes their recorded results and needs no model weights.
-
-<!-- Preserve the original link from the archived tuning notes. -->
-<a id="&#x51B2;&#x523A;"></a>
+- The [capability report](CAPABILITIES.md) compares seven capability families. Optional ONNX models serve only as comparison baselines. The replay demo includes their recorded results and needs no model weights.
 
 ### Sprint results
 
-In the recorded flat-ground simulation on Apple silicon, sprint round 251 reached 2 m in **6.94 s** including a one-second start delay. It passed **56/56** pushes in the primary time window and **133/168** across three additional windows. All four were used during tuning. See [conditions, failures and trade-offs (Chinese)](GUIDE.md#sprint). These measurements do not establish hardware performance.
+In the recorded flat-ground simulation on Apple silicon, sprint round 251 reached 2 m in **6.94 s** including a one-second start delay. It passed **56/56** pushes in the primary time window and **133/168** across three additional windows. All four were used during tuning. See [conditions, failures and trade-offs](GUIDE.md#sprint). These measurements do not establish hardware performance.
 
 **Replaying and rerunning give different kinds of evidence.** The player reads the same saved poses on every computer. A new simulation can diverge across platforms. The [first Ubuntu x86-64 run](https://github.com/nicklelu/MicroduckZero-Lab/actions/runs/53128864971) reached 2 m in 6.96 s and passed 54/56 sprint pushes. Two walking pushes also failed, and peak walking yaw was 9.17° against a 6° target. Both platforms used MuJoCo 3.4.0. See [how to reproduce the comparison](CONTRIBUTING.md#platforms-and-performance).
 
 ## Reproduce and contribute
 
-Run `make test-c` for the standalone controller and voice tests. After installing the development dependencies above, run `make check PYTHON=.venv/bin/python`. See the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md). The [experiment ledger](GUIDE.md#experiment-ledger) and [tuning notes](TUNING.md) are in Chinese.
+Run `make test-c` for the standalone controller and voice tests. After installing the development dependencies above, run `make check PYTHON=.venv/bin/python`. See the [contribution guide](CONTRIBUTING.md) and [security policy](SECURITY.md). Read the [experiment ledger](GUIDE.md#experiment-ledger) before starting a search. The [tuning notes](TUNING.md) cover the settings that worked, failed trials and the next tests to try.
 
 Sealed batches are append-only. The source download includes 46 sealed batches for the demo. Each new simulation is saved separately. Some historical tuning notes describe trials outside this public collection.
 

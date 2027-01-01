@@ -247,10 +247,11 @@ const stamp = date => new Date(date).toLocaleString('zh-CN',{hour12:false})
 function notes(text) {
   const body = el('div','notes')
   body.translate = false
-  body.lang = 'zh-CN'
+  body.lang = 'en'
   for (const line of text.split('\n')) {
     if (!line || line.startsWith('# ')) continue
     if (line.startsWith('## ')) body.append(el('h3','',line.slice(3)))
+    else if (line.startsWith('### ')) body.append(el('h4','',line.slice(4)))
     else body.append(el('p','',line.replace(/^- /,'').replaceAll('**','').replaceAll('`','').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')))
   }
   return body

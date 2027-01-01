@@ -1,103 +1,122 @@
-# Microduck Zero 实验手册
+# Microduck Zero experiment manual
 
-用 C99 控制 Microduck，用 Python 和 CPU 版 MuJoCo 做仿真、优化和测试。Zero 每秒读取 50 次姿态、角速度和关节位置，以周期函数协调双腿，通过髋关节和踝关节反馈维持平衡。导航和停车使用仿真提供的朝向及全局位置。可选的 Alpha 对照单独加载 ONNX。
+[Quick start](#quick-start) · [Simulation setup](#simulation-setup) · [Capabilities](CAPABILITIES.md) · [Experiment ledger](#experiment-ledger) · [Gait results](#gait-results) · [Tuning notes](TUNING.md)
 
-[首次使用](#中文快速开始) · [实机与仿真的区别](OWNERS.md) · [实机语音安装与控制切换](runtime/README.md)
+Microduck Zero uses C99 for control and Python with CPU MuJoCo for simulation, optimization and testing. At 50 Hz, Zero reads orientation, angular velocity and joint positions. Periodic functions coordinate the legs, and feedback at the hips and ankles keeps the duck balanced. Navigation and braking use heading and global position from the simulator. The optional Alpha baseline loads its own ONNX model.
 
-## 中文快速开始
+## Quick start
 
-无需安装即可观看 [Zero 与 Alpha 的两米仿真对比](https://nicklelu.github.io/MicroduckZero-Lab/#race) 和 [动作、语音与歌曲合集](https://nicklelu.github.io/MicroduckZero-Lab/#highlights)。也可以直接看 [跑步](https://nicklelu.github.io/MicroduckZero-Lab/#running)、[开心跳跃](https://nicklelu.github.io/MicroduckZero-Lab/#happyHop)，或试听 [四种情绪](https://nicklelu.github.io/MicroduckZero-Lab/#voice) 和 [小鸭唱歌](https://nicklelu.github.io/MicroduckZero-Lab/#orbit)。
+**Watch without installing anything.** Open the [2 m Zero vs. Alpha comparison](https://nicklelu.github.io/MicroduckZero-Lab/#race) or the [motion, voice and song highlights](https://nicklelu.github.io/MicroduckZero-Lab/#highlights). Jump directly to [Running](https://nicklelu.github.io/MicroduckZero-Lab/#running), [Happy Hop](https://nicklelu.github.io/MicroduckZero-Lab/#happyHop), [four moods](https://nicklelu.github.io/MicroduckZero-Lab/#voice) or [Duck in Orbit](https://nicklelu.github.io/MicroduckZero-Lab/#orbit).
 
-实机用户可查看 [跑步与动作、恢复控制、唱歌与语音](runtime/README.md)，下载 [ARM64 预览版和校验文件](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.2)。原厂模式下先运行 `~/microduck-zero stock list` 查看已配置的技能。调用已有技能无需开发板或签名密钥，官方控制器始终接管，动作结束后客户端会检查是否回到静止步态。跑步需要另有适配的已安装技能。Zero 自研 C99 冲刺仍需签名开发版。尚未完成实机验证。
+**Explore a replay.** [Download and extract the project](README.md#see-your-first-hop). Run `python3 start.py --lang en` from the folder containing `start.py`. The first launch downloads the meshes and web dependencies, then opens Happy Hop. Select **Gait** to compare walking and sprinting, or **Voice** to hear four moods. Press Ctrl+C in the terminal to stop. This runs locally without connecting to, flashing or controlling a physical duck.
 
-解压项目，在包含 `start.py` 的目录运行 `python3 start.py --lang zh`。首次启动会联网下载模型网格和网页依赖，浏览器打开「开心跳跃」。也可以切到「步态实验」比较冲刺与稳走，或在「语音试听」听四种情绪。终端按 Ctrl+C 关闭。整个过程在电脑上完成，不会连接、刷写或控制实体小鸭。
+**Use a physical duck.** Read [what works on hardware](OWNERS.md) and the [installation and controller guide](runtime/README.md). Download the [ARM64 preview and checksums](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.2). On stock firmware, run `~/microduck-zero stock list` after installation. Pollen’s controller stays in charge and the client checks for the idle gait after each action. Installed skills need no developer board or signing key. Running requires a compatible installed skill. Zero’s own C99 sprint requires a signed development build. Hardware trials are pending.
 
-[七类动作对照](CAPABILITIES.md) · [训练档案](#训练档案)
+## Explore an experiment
 
-## 查看实验
-
-已配置好的目录可以直接运行以下命令。
+For new simulations, complete [simulation setup](#simulation-setup) first. If the optional comparison models and full-body assets are already installed, run the following command.
 
 ```sh
 .venv/bin/python watch.py --alpha --behaviors
 ```
 
-打开 [本机实验室](http://127.0.0.1:8765/)。网页只监听本机。按 Ctrl+C 关闭服务。
+Open the [local lab](http://127.0.0.1:8765/?lang=en). The server listens only on the local machine. Press Ctrl+C to stop it. If complete results exist, the lab reads them at startup. **Run again** or `--rerun` starts a separate batch with the controller currently on disk.
 
-点右上角的 **English / 中文** 即可切换五个栏目的语言。正在播放的动作和语音会继续播放。浏览器保存手动选择的语言。分享链接时可用 [English](http://127.0.0.1:8765/?lang=en) 或 [中文](http://127.0.0.1:8765/?lang=zh) 指定语言，例如 [Happy Hop](http://127.0.0.1:8765/?lab&lang=en#demo-zero-happyHop-0)。原始调参笔记、搜索假设、导出文件和用户输入保留原文。
+Use the language switch in the upper right to change all five views without interrupting motion or audio. The browser remembers your selection. Share an [English](http://127.0.0.1:8765/?lang=en) or [Chinese](http://127.0.0.1:8765/?lang=zh) link, such as [Happy Hop in English](http://127.0.0.1:8765/?lab&lang=en#demo-zero-happyHop-0). Archived notes, search hypotheses, exports and user input retain their original wording.
 
-- 首页[能力对比](http://127.0.0.1:8765/)按七类并排列出官方支持范围、Zero 支持范围、双方实测、差值和结论。展开后选择同一初姿或推力，查看双方的分数、倾角、通过数和回放。小屏按两列显示。
-- [训练历史](http://127.0.0.1:8765/?history)按批次查看旧结果、只读回放、逐条记录和当时的笔记。可筛选实验类型，也可直接查看每轮参数和复盘。
-- [动作回放](http://127.0.0.1:8765/?lab)可逐组查看 24 项动作，试听四路同步短鸣。新批次每档双方各自重新初始化三遍，三遍全过才算该档通过。在实验条件旁选择遍次，切换 Zero 和官方可对照同一遍。旧批次保留原来的单遍记录。手柄试驾会录制 2.5 秒摇杆或键盘输入，随后在本机模拟。键盘用 WASD 移动、Q / E 转向。试驾仅作即时预览，不计入训练或官方对照。
-- [趣味动作](http://127.0.0.1:8765/?lab#routines)提供火烈鸟循环、开心跳跃、疯狂旋转、倒退太空步、礼貌鞠躬和跑步的仿真卡片。选好条件和遍次后，可切换「增强版」与「上一版」对照幅度和用时，也能逐遍慢放。每张卡片由对应录像的真实姿态渲染。六项使用 Zero 自编动作，单独统计。
-- [动作与行为对照说明](CAPABILITIES.md)记录官方资料、模型版本、仿真假设和判定条件。网页的“官方”指下载的权重在相同本地场景中的结果。当前未复现 BAM 电机和延迟，VelStand 低速和 Roller 等对照仍需验证。
-- 已有完整结果时，启动只读取当前数据。点「重新实验」或启动时加 `--rerun` 会以磁盘上的控制代码新建批次。
-- [步态实验](http://127.0.0.1:8765/?gait)默认展示 Zero 冲刺。在[优化历程](http://127.0.0.1:8765/#round-251)选择任一轮，或点「优化前」「稳走」「冲刺」「最快纪录」对比。每轮展示一个入选参数组的完整直行测试，包括摔倒的回放。点「正面」观察横向位移，点「查看停车」从到达前 0.4 秒开始半速播放。
-- 在「Zero 冲刺」点「逐组查看」，按方向和施力时刻选择轻推回放。点「同一时刻」可切换新旧版本。例如第 3.72 秒向后推，[第 203 轮](http://127.0.0.1:8765/#push-203-back-6)在 5.36 秒摔倒，[第 251 轮](http://127.0.0.1:8765/#push-251-back-6)在 7.02 秒到达两米并停稳。
-- 在实验记录里切换任务。窄屏也可用顶部下拉菜单。每一项算完即可回放，其他任务继续运行。
-- 拖动模型旋转视角，滚轮缩放，拖动时间轴暂停定位。推力实验可点「跳到受推前」，从施力前 0.5 秒开始以 0.25 倍速观察。
-- 3D 回放逐帧使用 MuJoCo 导出的刚体位姿。曲线可切换机身朝向与侧倾、足部参考点高度。脚底是否着地单独根据足底碰撞网格和地面的接触记录判断。
-- [gait_rounds.json](gait_rounds.json) 按顺序追加入选参数。若需重建所有回放，可在没有批次运行时执行 `.venv/bin/python rounds.py --force --pushes`。重建会另存结果，原始搜索记录继续保留。
+### Compare controllers and actions
+
+- [Capabilities](http://127.0.0.1:8765/?lang=en) shows seven families, the scope of each controller, both measurements, the difference and the verdict. Expand a family and choose the same starting pose or push for both sides to compare scores, tilt, passes and replays. Small screens use two columns.
+- [History](http://127.0.0.1:8765/?history&lang=en) groups earlier results, read-only replays, individual records and contemporaneous notes by batch. Filter by experiment type or inspect the parameters and review for each round.
+- [Motion replays](http://127.0.0.1:8765/?lab&lang=en) covers 24 actions and four synchronized chirp channels. In new batches each controller resets independently for three attempts per condition. **All three must pass.** Select an attempt beside the condition, then switch controllers to compare that attempt. Older batches retain their single trials.
+- **Record gamepad** captures 2.5 seconds of stick or keyboard input before simulating it locally. Use WASD to move and Q/E to turn. This preview does not count toward training or official comparisons.
+- [Routines](http://127.0.0.1:8765/?lab&lang=en#routines) shows Flamingo Cycle, Happy Hop, Mad Spin, Moonwalk, Polite Bow and Running. Select a condition and attempt, then switch between **Enhanced** and **Previous** to compare range and duration. Slow down any attempt. Each card uses actual recorded poses. These six original Zero routines have separate scores.
+
+The [capability report](CAPABILITIES.md) explains sources, model versions, simulation assumptions and acceptance criteria. “Official” in the lab means the downloaded weights ran in the same local scene. The simulation does not reproduce the BAM motors or the full delay model. Comparisons such as low-speed VelStand and Roller still need validation.
+
+### Inspect a gait
+
+1. [Gait](http://127.0.0.1:8765/?gait&lang=en) opens on Zero sprint. In [Tuning rounds](http://127.0.0.1:8765/?lang=en#round-251), choose a round or compare the baseline, walk, sprint and fastest trial. Each round includes the full straight-line run for one selected parameter set, including falls. Use **Front** for lateral motion. **Braking** starts 0.4 seconds before arrival at half speed.
+2. Under **Zero sprint**, select **View all trials** and pick a push direction and onset. **Same onset** switches between versions. With a backward push at 3.72 s, [round 203](http://127.0.0.1:8765/?lang=en#push-203-back-6) fell at 5.36 s. [Round 251](http://127.0.0.1:8765/?lang=en#push-251-back-6) reached 2 m at 7.02 s and stopped stably.
+3. Change tasks in the results list or the top menu on narrow screens. Each replay becomes available as soon as its trial finishes, while the others continue. Drag the model to orbit, scroll to zoom and drag the timeline to pause and seek. **Before push** starts 0.5 s before the force at 0.25× speed.
+4. The 3D player reads each rigid-body pose exported by MuJoCo. Switch the chart between body heading and roll, or foot reference heights. Foot contact comes from the sole collision meshes touching the ground, independently of the height plot.
+
+Selected parameter sets are appended in order to [gait_rounds.json](gait_rounds.json). With no active batch, run `.venv/bin/python rounds.py --force --pushes` to rebuild all replays. The rebuild saves new results and retains the original searches.
 
 ## DuckVoice Zero
 
-在实验室顶部选择[语音试听](http://127.0.0.1:8765/?voice)，输入最多 120 个英文字符，选择兴奋、好奇、委屈或困倦，点「合成试听」或按 ⌘ / Ctrl + Enter。轻、标准、浓三档口音对应 0%、65%、100%，也能直接拖动滑块。
+Open [Voice](http://127.0.0.1:8765/?voice&lang=en), type up to 120 English characters and choose **Excited**, **Curious**, **Sad** or **Sleepy**. Press **Speak**, Command+Enter or Ctrl+Enter. The Light, Standard and Strong accent presets correspond to 0%, 65% and 100%. The slider accepts intermediate values.
 
-- 「连听四种情绪」固定句子、版本和口音。「逐版连听」固定句子、情绪和口音，依次用 V13 到 V16 的 C99 源码合成。页面会标出靠拼读规则猜读的词。V16 的词典包含 397 项。专名、缩写和不规则词可能读错，数字逐位读。V13 至 V15 无法容纳少数极长的字母数字混排，遇到提示可换 V16。
-- 同一标签页在实验室各栏目间切换时，保留自由试听的草稿、版本、口音和情绪。「试听记录」把已合成的台词、设置和 WAV 放在当前浏览器的 IndexedDB，点击记录直接重播原音，点「载入设置」可改写。更换浏览器或端口、清理网站数据会影响访问，重要音频请另存 WAV。个人输入不进入项目档案。
-- [版本对比](http://127.0.0.1:8765/?voice&versions)默认比较 V12 和最新封存版。V1 至 V12 只支持固定句 “One more time!”。所有版本保留这句的手工时序。「连听」按相同情绪、相同口音先后播放 A 和 B 的原始 WAV。V13 起，在[训练历史](http://127.0.0.1:8765/?history)的每批记录中还能找到 “Hello, little duck!” 四种情绪的标准口音样音。
-- [固定句情绪对照](http://127.0.0.1:8765/?voice&compare)和[随机盲听](http://127.0.0.1:8765/?voice&blind)也可直接打开 [index.html](web/duckvoice/index.html) 使用。浏览器限制本地文件读取时，波形改为进度线。自由试听和版本对比需要本机实验室。
+- **Play all moods** holds the sentence, version and accent fixed. **Play each version** holds the sentence, mood and accent fixed and synthesizes with each C99 version from V13 through V16. The page flags words pronounced by spelling rules. V16 contains 397 dictionary entries. Proper names, abbreviations and irregular words may sound wrong. Digits are read individually. Some long mixed letter and digit strings exceed V13–V15 capacity. Try V16 if prompted.
+- Changing views in the same tab preserves the custom draft, version, accent and mood. **Listening history** saves text, settings and WAVs in this browser’s IndexedDB. Select a recording to play the original or **Use settings** to edit it. Changing browsers or ports or clearing site data can make these entries unavailable. Save important WAVs separately. Personal text stays out of the project archive.
+- [Versions](http://127.0.0.1:8765/?voice&versions&lang=en) defaults to V12 and the latest sealed version. V1–V12 support only “One more time!” Every version retains its hand-timed phrasing. **Play both** plays the original A and B WAVs for the same mood and accent. From V13 onward, each batch in [History](http://127.0.0.1:8765/?history&lang=en) also includes “Hello, little duck!” in four moods with the standard accent.
+- [Emotions](http://127.0.0.1:8765/?voice&compare&lang=en) and [Blind test](http://127.0.0.1:8765/?voice&blind&lang=en) also work by opening [index.html](web/duckvoice/index.html) locally. When the browser blocks local file reads, a progress line replaces the waveform. Custom synthesis and version comparisons require the local server.
 
-[duckvoice.c](components/microduck_zero/duckvoice.c) 和 [english.h](components/microduck_zero/english.h) 用规则和词典生成音素、重音和时序，模拟声门气流、呼吸、共振峰和簧片颤动。词间连读和辅音释放会根据相邻音素调整。全程纯 C99，不使用神经网络、人声或鸭叫录音、系统语音和云端服务。Python 接收本机请求，校验封存的源码清单，按需编译并调用 [C99 导出程序](examples/duckvoice_demo.c)。台词从标准输入读取，标准输出为 WAV，标准错误流给出猜读单词的起始位置。
+### Speech synthesis
+
+[duckvoice.c](components/microduck_zero/duckvoice.c) and [english.h](components/microduck_zero/english.h) derive phonemes, stress and timing from rules and a dictionary. The synthesizer models glottal airflow, breathing, formants and reed vibration. Neighboring phonemes influence word transitions and consonant releases. Pure C99 produces the audio without neural networks, recorded voices or duck calls, system speech or cloud services.
+
+Python handles local requests, verifies the archived source manifest and compiles the [C99 exporter](examples/duckvoice_demo.c) on demand. It takes text on standard input, writes WAV on standard output and reports starting offsets for guessed words on standard error.
 
 ```sh
 make .cache/duckvoice_demo
 printf '%s' "Hello, how are you?" | .cache/duckvoice_demo --speak curious 65 > .cache/hello.wav
 ```
 
-嵌入式调用方编译 `duckvoice.c` 并链接 `libm`。按 [duckvoice.h](components/microduck_zero/duckvoice.h) 创建 `static duckvoice_text s`，调用 `duckvoice_text_start(&s, "Hello!", DUCKVOICE_CURIOUS, .65f)`，返回 0 后循环调用 `duckvoice_text_render(&s, pcm, 240)`。每次只提交实际返回的采样数，0 表示结束。固定短句可直接用 `duckvoice_start` 和 `duckvoice_render`。格式为 24 kHz 单声道有符号 16 位 PCM，240 点为 10 ms。核心不分配堆内存。V16 在本机 Xtensa ESP32 工具链下的英文状态占 7560 字节，固定句状态占 3544 字节，均不含输出缓冲和调用栈。尚未实测板上耗时、扬声器或鸭嘴同步。
+For embedded use, compile `duckvoice.c` and link `libm`. Following [duckvoice.h](components/microduck_zero/duckvoice.h), create `static duckvoice_text s` and call `duckvoice_text_start(&s, "Hello!", DUCKVOICE_CURIOUS, .65f)`. On success (0), call `duckvoice_text_render(&s, pcm, 240)` repeatedly. Submit only the returned number of samples. A return of 0 means finished. For the fixed phrase use `duckvoice_start` and `duckvoice_render`.
 
-改音色后先运行 `make duckvoice-demo` 导出固定句的 12 条样音和一条合集，再运行 `.venv/bin/python check_duckvoice.py "版本名" "本轮假设"`，同时生成英文对照句的四条样音并追加封存。归档校验静音、削波、重复样音和合集一致性。审核源码后，把批次 ID 和该批次 `start.json` 的 SHA-256 加到 [duckvoice_host.py](duckvoice_host.py) 的 `ENGINES`，最新版本放在最前面。重启本机实验室即可从该版生成新句子。新增档案本身不会触发源码执行。
+Output is signed 16-bit mono PCM at 24 kHz. A 240-sample block lasts 10 ms. The core allocates no heap memory. With the local Xtensa ESP32 toolchain, V16 used 7560 bytes for English state and 3544 bytes for fixed-phrase state, excluding the output buffer and stack. Board timing, speaker output and beak synchronization remain untested.
 
-### 只唱「qua」
+After changing the timbre, run `make duckvoice-demo` to export the 12 fixed-phrase samples and their compilation. Run `.venv/bin/python check_duckvoice.py "Version name" "Hypothesis for this round"` to generate four English comparison samples and seal a new batch. Validation checks silence, clipping, duplicate audio and agreement with the compilation. After reviewing the source, add the batch ID and SHA-256 of its `start.json` to `ENGINES` in [duckvoice_host.py](duckvoice_host.py), newest first. Restart the lab to enable generation. Archiving a batch alone never executes its code.
 
-在[语音试听 → 唱歌](http://127.0.0.1:8765/?voice&songs)选曲、连播或下载 WAV。公开版保留 Q1 和 Q2 两轮录音。调参笔记中的其余曲目和对应实验仅保留在原始档案。
+### Singing in “qua”
 
-#### 经典与原创
+In [Voice → Songs](http://127.0.0.1:8765/?voice&songs&lang=en), select a song, play the list or download a WAV. The public collection contains Q1 and Q2. Other songs and trials mentioned in the tuning notes remain in the original archive.
 
-原有的三首名曲均依据下列公版谱，未使用录音或现代编曲。
+#### Classics and originals
 
-- 《小星星》取自莫扎特 [K.265/300e 主题](https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265/300e_%28Mozart%2C_Wolfgang_Amadeus%29)的简化主旋律，Breitkopf & Härtel 1878 年版，版号 W.A.M. 265，IMSLP #24784。
-- 《欢乐颂》取自贝多芬[第九交响曲 Op.125](https://imslp.org/wiki/Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29)终乐章主题的前八小节，采用 D 大调。Breitkopf & Härtel 约 1864 年版，版号 B.9，IMSLP #516486。
-- 《摇篮曲》取自勃拉姆斯 [Op.49 第四首](https://imslp.org/wiki/5_Lieder%2C_Op.49_%28Brahms%2C_Johannes%29)的声乐谱，移至 C 大调，合并延音，略去倚音。Breitkopf & Härtel 1926–27 年版，第 24 卷，版号 J.B.148，IMSLP #81910。
-- 《太空小鸭》（Duck in Orbit）为本项目原创的 6/8 拍短曲。
+The three historical tunes use the following public-domain editions. The project uses no recordings or modern arrangements.
 
-#### 生成和归档
+- **Twinkle, Twinkle, Little Star** simplifies the melody of Mozart’s [K.265/300e theme](https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265/300e_%28Mozart%2C_Wolfgang_Amadeus%29). Breitkopf & Härtel, 1878, plate W.A.M. 265, IMSLP #24784.
+- **Ode to Joy** uses the first eight bars of the finale theme from Beethoven’s [Symphony No. 9, Op. 125](https://imslp.org/wiki/Symphony_No.9%2C_Op.125_%28Beethoven%2C_Ludwig_van%29), in D major. Breitkopf & Härtel, circa 1864, plate B.9, IMSLP #516486.
+- **Brahms’ Lullaby** uses the vocal line from [Op. 49 No. 4](https://imslp.org/wiki/5_Lieder%2C_Op.49_%28Brahms%2C_Johannes%29), transposed to C major with ties consolidated and grace notes omitted. Breitkopf & Härtel, 1926–27, volume 24, plate J.B.148, IMSLP #81910.
+- **Duck in Orbit** is an original short piece in 6/8.
 
-嵌入式端创建 `static duckvoice_song s`，调用 `duckvoice_song_start(&s, DUCKVOICE_ORBIT)`，成功后循环调用 `duckvoice_song_render(&s, pcm, 240)` 到返回 0。返回值为本次写入的采样数。再次调用 start 可重播或换曲。ESP32-S3 交叉编译测得Q6 每个状态 3584 字节，另需输出缓冲和栈。尚未在实体扬声器上验证。
+#### Generate and archive songs
 
-用 `--list-songs` 列出全部曲目 ID。将 `orbit` 换成相应 ID 即可导出其他曲目。标准错误流的 JSON 含四分音符速度、采样率和每个音的起始采样点与 MIDI 音高，音高为 0 表示休止。`sectionB` 保存 B 段起始采样点，0 表示不分段。修改参数或曲谱时，从首轮起用最后一条命令追加封存整套曲目及时间轴，每轮使用新的版本名和实际假设。实验室从完整的封存批次读取歌单。
+Create `static duckvoice_song s`. Call `duckvoice_song_start(&s, DUCKVOICE_ORBIT)` and, on success, call `duckvoice_song_render(&s, pcm, 240)` until it returns 0. Each return value is the number of samples written. Call start again to replay or change songs. The Q6 ESP32-S3 cross-build used 3584 bytes per state plus output buffer and stack. Speaker playback on the device remains unverified.
+
+Use `--list-songs` for IDs and substitute an ID for `orbit`. The JSON on standard error includes tempo in quarter notes per minute, sample rate, each note’s starting sample and MIDI pitch. Pitch 0 marks a rest. `sectionB` is the start sample for section B, or 0 for a single section. When changing parameters or scores, use the final command from the first round onward to archive the full set and timelines. Give each round a fresh version name and its actual hypothesis. The lab reads playlists from complete sealed batches.
 
 ```sh
 make .cache/duckvoice_demo
 .cache/duckvoice_demo --list-songs
 .cache/duckvoice_demo --song orbit > .cache/orbit.wav 2> .cache/orbit.json
-.venv/bin/python check_duckvoice.py --songs "DuckVoice Zero · 版本名" "本轮假设"
+.venv/bin/python check_duckvoice.py --songs "DuckVoice Zero · Version name" "Hypothesis for this round"
 ```
 
-<a id="experiment-ledger"></a>
+## Experiment ledger
 
-## 训练档案
+[history_store.py](history_store.py) writes each batch from `experiments.py`, `benchmarks.py` and `rounds.py` to [training_history/](training_history/). For each trial it saves the replay before appending a log entry. It seals the results at the end of the batch. Rerunning a trial, rebuilding a cache or clearing a display copy leaves the originals intact. Identical data share one compressed object keyed by SHA-256. History offers no delete action.
 
-[history_store.py](history_store.py) 将 `experiments.py`、`benchmarks.py` 和 `rounds.py` 的每个批次写入 [training_history/](training_history/)。同一批次先落盘回放、再追加逐条日志，最后封存结果。重跑、缓存重建或清理当前展示目录都不会改写原档。重复数据按 SHA-256 共用同一份压缩文件。历史页面不提供删除操作。
+| Location | Contents |
+| --- | --- |
+| `batches/<batch-id>/start.json` | Source, time, version, options and a file index for controllers, tests, scenes, parameters and notes |
+| `trials.jsonl` | One entry per trial with measurements, replay references and timestamps |
+| `end.json` | Results, errors and log checksums |
+| `receipts/` | Independent checks of batch completeness |
+| `objects/` | Compressed, recoverable contents |
+| `runs/` | Working copy for the current display |
 
-- `batches/<批次号>/start.json` 记录来源、时间、版本、实验选项、控制器、测试脚本、场景、参数和笔记的文件索引。`trials.jsonl` 逐条记录指标、回放索引和时间。`end.json` 记录结果、错误与日志校验值。`receipts/` 可独立核对批次是否完整。`objects/` 保存可解压的内容，`materials-*.zip` 封存了迁移时尚存的 335 份调参材料。
-- `runs/` 只负责显示当前进度。旧版数据在首次启动或复测前自动导入。导入时间、笔记和源码反映迁移时的状态。旧记录中没有保存的候选和轨迹无法恢复。被强制终止的未封存批次保留已经落盘的记录，完整性检查会报告异常。
-- 运行 `.venv/bin/python history_store.py verify` 核对封存批次、日志、轨迹长度和内容摘要。校验失败时保留原件。需要读取某个原文件时，用 `history_store.read_object(history_store.STORE, 摘要)` 获取原始字节。
-- 整个 `training_history/` 需要和代码一起提交、推送并在另一设备备份。本地只追加和校验不能防止磁盘损坏或人为移除整个目录。不要清理归档、重排旧轮次或把唯一记录留在缓存里。
-- [仰卧搜索示例](http://127.0.0.1:8765/?lab&search&at=20261231T000843099775Z-c39e8d8820ea)可选择轮次、候选和初始角度，查看参数、代价与失败回放。从 B8 起每个候选都保存实际跑过的轨迹。部分候选提前淘汰，短窗口单遍筛选不作为三遍正式验收。紧凑回放按 50 Hz 保存躯干位姿、关节角与接触，使用该批骨架还原刚体位姿。
+The original migration preserved 335 tuning files in `materials-*.zip`. Those bundles belong to the original archive. The public checkout includes a selection of sealed batches. On the first launch or before a retest, the importer picks up legacy results. Their import time, notes and source reflect the migration date. Missing historical candidates or trajectories cannot be recovered. A forced stop leaves the written records in place and verification reports the unsealed batch.
 
-新搜索脚本在主进程使用以下接口。将种子、假设、范围、判据和版本等传给 `options`，每个候选完成后就记录，包括失败与被淘汰的样本。使用可序列化的 Python 标量，缺失值用 `None`。即使复用同一脚本和标题，每次启动也会分配新的批次号。
+Run `.venv/bin/python history_store.py verify` to check sealed batches, logs, trajectory lengths and digests. Preserve the originals if verification fails. Read the exact bytes of a file with `history_store.read_object(history_store.STORE, digest)`. Commit and push the full `training_history/` for your project with the code and back it up on another device. Local checks cannot protect against disk failure or removal of the entire directory. Never prune the archive, reorder old rounds or leave the only copy in a cache.
+
+In the [supine search example](http://127.0.0.1:8765/?lab&search&lang=en&at=20261231T000843099775Z-c39e8d8820ea), select a round, candidate and starting angle to inspect parameters, cost and failed replays. From B8 onward, every candidate retains all trajectories actually run. Early rejection can leave a partial set. A short, single-pass screen does not qualify as three-repeat acceptance. Compact replays save torso pose, joint angles and contacts at 50 Hz and reconstruct the rigid bodies from the skeleton saved with the batch.
+
+### Record a new search
+
+Use the following interface in the main process. Supply the seed, hypothesis, ranges, criteria and version through `options`. Log each candidate as soon as it finishes, including failures and rejections. Use serializable Python scalars and `None` for missing data. Each invocation gets a new batch ID even if the script and title are unchanged.
 
 ```python
 from history_store import search
@@ -110,9 +129,9 @@ with search(title, script=__file__, options={"seed": seed, "hypothesis": hypothe
         })
 ```
 
-## 从新检出的仓库启动
+## Simulation setup
 
-需要 C99 编译器（默认 `cc`，可设置 `CC`）、Python 3.12、curl 和 npm。网页使用本地安装的 Three.js。建议浏览器开启 WebGL 2。
+For a fresh checkout, install a C99 compiler (`cc` by default, configurable with `CC`), Python 3.12, curl and npm. The viewer uses a local Three.js installation. Enable WebGL 2 in your browser.
 
 ```sh
 python3.12 -m venv .venv
@@ -122,7 +141,7 @@ npm ci --ignore-scripts
 .venv/bin/python watch.py
 ```
 
-上面的精简启动方式只重跑步态。要生成七类对照并加载官方模型，先停止已有服务，再运行以下命令。只跑 Zero 全身动作时，在下载和启动两条命令中保留 `--behaviors` 并去掉 `--alpha`。
+This minimal launch runs the gait experiments. To compare all seven families with the official models, stop the running server and use the following commands. For Zero-only full-body tests, skip the optional Alpha dependencies and remove `--alpha` from both commands while keeping `--behaviors`.
 
 ```sh
 .venv/bin/python -m pip install -r requirements-alpha.txt
@@ -130,7 +149,7 @@ npm ci --ignore-scripts
 .venv/bin/python watch.py --alpha --behaviors
 ```
 
-只跑无界面的 Zero 仿真和回归测试时，安装基础 Python 依赖后执行以下命令即可。无参数的下载脚本只取 4 个碰撞网格，省去外观网格和 ONNX。
+For headless Zero gait simulation and regression tests, install the base Python dependencies and run the commands below. With no flags, the asset fetcher downloads only four collision meshes, skipping visual meshes and ONNX.
 
 ```sh
 .venv/bin/python fetch_assets.py
@@ -138,123 +157,134 @@ npm ci --ignore-scripts
 .venv/bin/python -m unittest -v
 ```
 
-已装好完整资源时，以下命令独立复测全身动作并检查页面判定。启用官方对照时还会分别封存起身额外八档与仰卧十二档中间角。各批次单独统计，页面按批次编号链接。
+With all assets installed, retest full-body motion and check the viewer’s scoring. Official comparisons also seal the eight extra recovery angles and twelve intermediate supine angles separately. The lab links and reports each batch by ID.
 
 ```sh
 .venv/bin/python benchmarks.py --alpha
 node --test tests/*.test.js
 ```
 
-单独复测[六项趣味动作](CAPABILITIES.md#六项趣味动作)时，三条命令分别封存主测 17 组、提前 200 ms 施力的 10 组和提前 100 ms 施力的 10 组。每组重置三遍，有一遍失败即返回非零退出码。当前主测若早于六项动作，页面从 S41 补充展示。完整重跑后优先使用新主测，旧批次保持原样。S41、S42、S43 分别与同条件的 S15、S16、S29 配对，S29 保留了太空步失衡的回放。
+### Retest the six routines
+
+The following commands seal the [six routines](CAPABILITIES.md#six-routines) in three batches. The main test has 17 groups. Pushing 200 ms earlier gives 10 groups, and pushing 100 ms earlier gives another 10. Each group starts from a reset three times. Any failure produces a nonzero exit code.
 
 ```sh
-.venv/bin/python check_routines.py '主测' '锁定参数核对六项动作和停车' --verify
-.venv/bin/python check_routines.py '早推' '检查施力提前 200 ms 的影响' --verify --push-shift=-10
-.venv/bin/python check_routines.py '中间时刻' '复现太空步前推时曾经失衡的条件' --verify --push-shift=-5
+.venv/bin/python check_routines.py 'Main' 'Verify all six routines and braking with fixed parameters' --verify
+.venv/bin/python check_routines.py 'Early push' 'Move the push 200 ms earlier' --verify --push-shift=-10
+.venv/bin/python check_routines.py 'Intermediate push' 'Reproduce the forward push that destabilized Moonwalk' --verify --push-shift=-5
 ```
 
-[调参脚本](tune_routines.py)只在主机临时库中开放 C 参数。每个非零推力在 `paired` 下依次测提前 200 ms、原定两个时刻，`triple` 会先加测提前 100 ms。首个失败后淘汰该候选，逐条封存已测轨迹。正式复测使用正常编译的只读参数。
+If the main batch predates the routines, the lab adds S41 to the display. After a full rerun, the new main test takes priority and earlier batches stay intact. S41, S42 and S43 match the conditions of S15, S16 and S29 respectively. S29 retains the Moonwalk loss of balance.
+
+The [routine tuner](tune_routines.py) exposes adjustable C parameters only in a temporary host library. For each nonzero push, `paired` tests 200 ms early and then the scheduled onset. `triple` adds a 100 ms early trial first. The first failure rejects the candidate. Each tested trajectory is archived. Formal retests use read-only parameters in a normal build.
 
 ```sh
-.venv/bin/python tune_routines.py '鞠躬重心' '比较两档髋部后移' bow '{"bow_shift":[0.35,0.36]}' '[0.25,-0.25,0]' paired
+.venv/bin/python tune_routines.py 'Bow balance' 'Compare two backward hip shifts' bow '{"bow_shift":[0.35,0.36]}' '[0.25,-0.25,0]' paired
 ```
 
-单独验证仰卧、诊断不同指令和延迟时，以下命令会写入独立档案，保留当前主测。前三行分别测原五档、额外八档和十二档中间角。第四行合并为同一批 25 档。最后一行对双方统一施加 0、20、40 ms 控制延迟。
+### Retest supine recovery and drive commands
+
+Each command writes a separate archive and preserves the current main test. The first three cover the original five angles, eight extra angles and twelve intermediate angles. The fourth combines all 25. The last compares drive commands with 0, 20 and 40 ms control delays applied equally to both sides.
 
 ```sh
-.venv/bin/python check_recovery.py '仰卧 · 原五档' back
-.venv/bin/python check_recovery.py '仰卧 · 额外八档' back --extended
-.venv/bin/python check_recovery.py '仰卧 · 十二档中间角' back --midpoints
-.venv/bin/python check_recovery.py '仰卧 · 25 档逐档三遍' back --all-angles
+.venv/bin/python check_recovery.py 'Supine · original five' back
+.venv/bin/python check_recovery.py 'Supine · eight extra' back --extended
+.venv/bin/python check_recovery.py 'Supine · twelve intermediate' back --midpoints
+.venv/bin/python check_recovery.py 'Supine · three attempts at each of 25 angles' back --all-angles
 .venv/bin/python check_drive.py
 ```
 
-[仰卧验收结果](CAPABILITIES.md#仰卧逐遍复测)单独统计是否一次成功。Zero 每遍都检查 C99 状态中的 `attempts`，自动重试后站稳的轨迹保留且不通过。原计时按最后一个超限采样点计分，`stableFrom` 另记首次持续达标的采样点。官方模型仅按轨迹计分。
+[Supine acceptance](CAPABILITIES.md#supine-recovery-by-attempt) tracks first-attempt success separately. Every Zero trial checks `attempts` in the C99 state. A recovery that stabilizes after an automatic retry stays in the archive as a failure. The original timer scores the last out-of-bounds sample. `stableFrom` records the first sample that remains in bounds. Only trajectory data are available to score the official model.
 
-离线搜索可用 `.venv/bin/python tune_supine.py '仰卧 · 收腿反馈' --adjust tuck --cases=-.0875 --seed 860`，或用 `.venv/bin/python tune_extension.py '仰卧 · 落地速度余量' --stage settle --cases=.0625,.15,-.15,.125,.025,-.075,-.0875,-.025 --tick 49 --frames 75 --step .0006 --rounds 7` 进行阻尼最小二乘搜索。后者从当前代码参数起步，记录每次扰动和试探更新的回放。短窗口筛选结果不得作为验收成绩。入选参数需写回 [landing.h](components/microduck_zero/landing.h) 并通过上述闭环复测。
+For an offline feedback search or a damped least-squares search, respectively, run one of the following commands.
 
-## 同一份 C99 运动控制核心
+```sh
+.venv/bin/python tune_supine.py 'Supine · tuck feedback' --adjust tuck --cases=-.0875 --seed 860
+.venv/bin/python tune_extension.py 'Supine · landing speed margin' --stage settle --cases=.0625,.15,-.15,.125,.025,-.075,-.0875,-.025 --tick 49 --frames 75 --step .0006 --rounds 7
+```
 
-- [zero.h](components/microduck_zero/zero.h) 定义固定大小的输入、输出、关节序和每台机器人的独立状态。[zero.c](components/microduck_zero/zero.c) 负责起步、步态、下蹲、姿态反馈、航向修正、受推时的平衡反馈、转弯与停车。没有动态内存、操作系统调用或仿真器依赖。
-- `zero_step` 根据重置时选择的模式运行。稳走 `ZERO_WALK` 使用 `zero_default_gait`，冲刺 `ZERO_SPRINT` 使用 `zero_sprint_gait`。搜索与复测通过 `zero_step_gait` 在 `ZERO_WALK` 模式传入固定的 `zero_gait` 参数，转弯保留原参数。
-- [policy.py](policy.py) 把同一源码编译为本地动态库，通过 ctypes 调用。源码或头文件发生变化后，新进程会重新编译。网页的「重新实验」会启动新进程。编译失败时会报告错误。原 Python 实现只保留在 [迁移对照测试](tests/python_reference.py) 中。初版蹭地步态也由 C99 回放。
-- [sim.py](sim.py) 提供传感器数据、施加测试推力、推进物理并记录结果。只有明确开启 Alpha 对照时，[baseline.py](baseline.py) 才加载 ONNX 并生成对应的实验指令。
+The second starts from the current code parameters and records every perturbation and trial update. Keep short-window screening results separate from acceptance scores. Write selected parameters back to [landing.h](components/microduck_zero/landing.h) and repeat the closed-loop tests above.
 
-- [behavior.c](components/microduck_zero/behavior.c) 接收手柄速度和动作请求，控制坐立、起身、喙部、踢球、轮滑和翻滚。[voice.c](components/microduck_zero/voice.c) 为每台机器人生成定时短鸣。两者与步态核心一起编译，接口见[动作说明](CAPABILITIES.md#运行接口)。
-- [benchmarks.py](benchmarks.py) 执行全身场景和测量。[reference.py](reference.py) 仅在启用官方对照时加载匹配的 ONNX。
+## Shared C99 motion controller
 
-### 在主机和 ESP32 上复用
+- [zero.h](components/microduck_zero/zero.h) defines fixed-size inputs, outputs, joint order and per-robot state. [zero.c](components/microduck_zero/zero.c) handles startup, gait, crouching, posture feedback, heading correction, balance after pushes, turning and braking. It requires no dynamic allocation, operating system calls or simulator.
+- `zero_step` runs the mode chosen at reset. `ZERO_WALK` uses `zero_default_gait` and `ZERO_SPRINT` uses `zero_sprint_gait`. During search and retesting, `zero_step_gait` takes fixed `zero_gait` parameters in `ZERO_WALK` mode. Turns retain their original parameters.
+- [policy.py](policy.py) compiles the same code into a local shared library and calls it through ctypes. A new process recompiles after source or header changes. **Run again** launches a new process and reports build failures. The original Python implementation remains only in the [migration tests](tests/python_reference.py). C99 also reproduces the initial foot-dragging gait.
+- [sim.py](sim.py) supplies sensor data, applies test pushes, advances physics and records results. [baseline.py](baseline.py) loads ONNX and generates comparison commands only when Alpha is explicitly enabled.
+- [behavior.c](components/microduck_zero/behavior.c) handles gamepad velocity and action requests, sitting, standing, recovery, beak motion, kicking, skating and rolling. [voice.c](components/microduck_zero/voice.c) schedules chirps for each robot. Both compile with the gait core. See the [runtime interfaces](CAPABILITIES.md#runtime-interfaces).
+- [benchmarks.py](benchmarks.py) runs and measures the full-body scenes. [reference.py](reference.py) loads matching ONNX weights only for official comparisons.
 
-在仓库根目录运行这些命令。独立 C 测试无需安装 Python。
+### Host and ESP32 integration
+
+Run these commands from the repository root. Standalone C tests need no Python.
 
 ```sh
 make test-c
 make esp32-object ESP_CC=xtensa-esp32-elf-gcc
 ```
 
-本机已缓存的编译器也可通过 `ESP_CC=.cache/esp/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc` 选用。第二条命令生成 `.cache/zero-esp32.o`、`.cache/behavior-esp32.o`、`.cache/voice-esp32.o` 和 `.cache/duckvoice-esp32.o`，需要安装或指定对应的 Espressif 工具链。
+The second command needs the matching Espressif toolchain. If you have a local cache, you can use `ESP_CC=.cache/esp/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc`. The outputs are `.cache/zero-esp32.o`, `.cache/behavior-esp32.o`, `.cache/voice-esp32.o` and `.cache/duckvoice-esp32.o`.
 
-将 [components/microduck_zero](components/microduck_zero) 放入 ESP-IDF 工程的 `components/`，从调用方组件声明 `REQUIRES microduck_zero`。目录中的 [CMakeLists.txt](components/microduck_zero/CMakeLists.txt) 按 [ESP-IDF 组件规范](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html) 注册源文件。独立 C 工程可直接编译 `zero.c`、`behavior.c`、`voice.c`，链接数学库并关闭浮点融合与 fast-math。
+Copy [components/microduck_zero](components/microduck_zero) into the `components/` directory of an ESP-IDF project and declare `REQUIRES microduck_zero` in the calling component. [CMakeLists.txt](components/microduck_zero/CMakeLists.txt) registers the sources using the [ESP-IDF component build system](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/build-system.html). Standalone C projects can compile `zero.c`, `behavior.c` and `voice.c` directly, link the math library and disable floating-point contraction and fast-math.
 
-1. 平台层按头文件的 14 关节顺序提供站姿角度，单位为弧度。任务开始时调用 `zero_reset(&state, ZERO_WALK, home)`。每个机器人使用独立的 `zero_state`。
-2. 每周期开始时填入关节角、机体角速度（rad/s）、机体坐标系内的单位重力方向、相对起点的平面位置（m）和航向（rad）。坐标轴为前、左、上。位置与朝向目前由仿真提供，实机需要平台层的位姿估计。
-3. 调用 `zero_step(&state, &input, 20000, &output)`。第三个参数是即将推进的时间，单位为微秒。步态在 50 Hz 下调试。冲刺在终点前约 28 cm 开始缩步。直行到 2 m 或达到转弯减速角后进入停车阶段，约 2 秒后置 `output.finished`。站立和下蹲完成后持续保持姿势，由调用方结束任务。
-4. 返回值为 0 时读取 `output.target`。错误时丢弃输出并交由平台层处理。平台负责传感器、总线、零点与方向标定、限位、失联保护和安全停机。当前输出包含为仿真舵机补偿的目标角，未经实机标定。
+1. Supply standing joint angles in radians in the 14-joint header order. Start a task with `zero_reset(&state, ZERO_WALK, home)`. Give each robot its own `zero_state`.
+2. At the start of each cycle, supply joint angles, body angular velocity (rad/s), the unit gravity vector in the body frame, planar position relative to the start (m) and heading (rad). The axes point forward, left and up. Simulation supplies position and heading. Hardware requires platform-level pose estimation.
+3. Call `zero_step(&state, &input, 20000, &output)`. The third argument is the next time step in microseconds. Tuning used 50 Hz. Sprint starts shortening steps about 28 cm before the finish. Braking begins at 2 m or at the turn deceleration angle. About 2 seconds later `output.finished` is set. Standing and crouching hold their poses until the caller ends the task.
+4. Read `output.target` only on a return value of 0. On error, discard the output and let the platform handle it. The platform owns sensors, the bus, zero and direction calibration, limits, loss-of-communication protection and safe shutdown. Target angles include simulation servo compensation and have no hardware calibration yet.
 
-### 验证范围
+### Validation scope
 
-- 主机上执行了独立 C99 程序、同输入逐帧对照和闭环仿真。迁移对照使用优化前的直行参数，覆盖 Zero 九项实验和初版步态，关节目标绝对误差容限为 1e-12 rad。新步态单独检查闭环速度、摆动、停车、抗扰和回放一致性。
-- 用 Espressif Xtensa GCC 14.2.0 为经典 ESP32 编译了 32 位目标文件。保留 double 精度以匹配主机基准。尚未链接完整 ESP-IDF 固件、上板测量 20 ms 周期内的耗时或驱动真机。
+Host checks included standalone C99 programs, frame-by-frame comparisons on identical inputs and closed-loop simulation. The migration tests used the original straight-line parameters across nine Zero experiments and the initial gait, with an absolute joint-target tolerance of 1e-12 rad. New gaits have separate closed-loop checks for speed, sway, braking, push resistance and replay consistency.
 
-## 这轮实验
+Espressif Xtensa GCC 14.2.0 produced 32-bit objects for the classic ESP32. Double precision matches the host baseline. The tests have yet to link complete ESP-IDF firmware, measure board execution within a 20 ms cycle or drive a physical robot.
 
-本机使用 MuJoCo 3.4.0、5 ms 物理步长、20 ms 控制周期。所有实验从模型的 STAND 关键帧开始。表中的时间从仿真开始计，包含 1 秒起步前站立。走到目标后还观察约 2 秒，检查能否停稳。
+## Gait results
 
-| 平地直行 | 到达 2 m | 横向位置标准差 | 朝向峰值 | 侧倾峰值 | 停车朝向峰值 | 最大侧偏 | 单脚支撑 |
+The reference runs used MuJoCo 3.4.0 with a 5 ms physics step and a 20 ms control cycle. All gait trials started from the model’s STAND keyframe. The clock includes 1 second of standing before startup. After arrival, roughly 2 more seconds of observation check for a stable stop.
+
+| Level ground | Time to 2 m | Lateral position SD | Peak heading error | Peak roll | Peak heading error during braking | Max lateral drift | Single support |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 优化前的 Zero | 29.64 s | 11.62 mm | 30.95° | 6.47° | 8.68° | 4.12 cm | 91.6% |
-| Zero 稳走 第 52 轮 | 16.86 s | 6.62 mm | 4.80° | 2.84° | 3.88° | 1.53 cm | 92.1% |
-| Zero 冲刺 第 203 轮 | 7.04 s | 4.96 mm | 16.12° | 5.08° | 11.29° | 1.29 cm | 89.7% |
-| Zero 冲刺 第 251 轮（当前） | 6.94 s | 4.45 mm | 16.12° | 4.62° | 8.78° | 1.18 cm | 90.2% |
-| 平地最快 第 178 轮 | 6.78 s | 31.29 mm | 14.75° | 4.91° | 15.60° | 9.00 cm | 86.0% |
+| Zero before tuning | 29.64 s | 11.62 mm | 30.95° | 6.47° | 8.68° | 4.12 cm | 91.6% |
+| Zero walk, round 52 | 16.86 s | 6.62 mm | 4.80° | 2.84° | 3.88° | 1.53 cm | 92.1% |
+| Zero sprint, round 203 | 7.04 s | 4.96 mm | 16.12° | 5.08° | 11.29° | 1.29 cm | 89.7% |
+| Zero sprint, round 251 (current) | 6.94 s | 4.45 mm | 16.12° | 4.62° | 8.78° | 1.18 cm | 90.2% |
+| Fastest on level ground, round 178 | 6.78 s | 31.29 mm | 14.75° | 4.91° | 15.60° | 9.00 cm | 86.0% |
 | Alpha walking | 16.82 s | 10.82 mm | 5.82° | 3.60° | 3.61° | 3.71 cm | 93.2% |
 
-<a id="sprint"></a>
+### Sprint
 
-### 冲刺
+Rounds 53–116 increased cadence and stride and added coordinated leg extension twice per cycle. Rounds 117–177 tuned stride and foot placement in the deceleration zone for a stable stop. [Round 178](http://127.0.0.1:8765/?lang=en#round-178) retains the flat-ground time record. Rounds 179–204 introduced light pushes and selected round 203 as the comparison.
 
-第 53 至 116 轮逐步提高步频和步幅，加入每个周期两次的双腿协同蹬伸。第 117 至 177 轮调整减速区的步幅和落脚点，使机器人过线后能停稳。[第 178 轮](http://127.0.0.1:8765/#round-178)保留平地计时纪录。第 179 至 204 轮加入轻推筛选，选出第 203 轮作为本次对照。
+Rounds 205–253 addressed forward lean and persistent yaw after a push. The current controller uses [round 251](http://127.0.0.1:8765/?lang=en#round-251). Near the finish, it gradually reduces lift and extension while increasing hip and ankle pitch feedback. It adjusts steering feedback when filtered heading error exceeds about 8.25°. The controller has no access to test direction or push onset.
 
-第 205 至 253 轮针对受推后的前倾和持续偏航调整控制器。当前采用[第 251 轮](http://127.0.0.1:8765/#round-251)。接近终点时逐渐减小抬腿和蹬伸幅度，加强髋、踝的俯仰反馈。滤波后的航向误差超过约 8.25° 时调整转向反馈。控制器不读取测试方向或施力时刻。
+Middle-metre speed uses the time between the torso’s first crossings of 0.5 m and 1.5 m, linearly interpolated between samples. Both sprints reached 0.416 m/s, the walk 0.135 m/s and Alpha 0.132 m/s. At the viewer’s 50 Hz sampling rate both feet were airborne in 3.8% of gait frames for round 251. At the 5 ms physics step, contact data showed 34 distinct flight phases.
 
-以躯干首次通过 0.5 m 和 1.5 m 标线的时间差计算中段均速，采样间线性插值。两版冲刺均为 0.416 m/s，稳走为 0.135 m/s，Alpha 为 0.132 m/s。按网页 50 Hz 采样，第 251 轮有 3.8% 的步态帧双脚离地。按 5 ms 物理步长检查地面接触，记录到 34 次独立腾空。
+Each trial starts from rest. Each window has 14 onsets spaced 20 ms apart. Pushes apply 0.5 N to the torso for 0.1 s in each of four world-frame directions, forward, backward, left and right. The straight-line and stable-stop criteria apply. The viewer and automated regression cover the first row. All four windows informed parameter selection.
 
-每组从静止单独起跑。每个时间段取 14 个施力起点，间隔 20 ms，分别沿世界坐标系前后左右向躯干施加 0.5 N 推力，持续 0.1 秒。沿用直行及停稳标准。网页和自动回归测试覆盖第一行，另三个时段也用于筛选参数。
-
-| 施力起点 | 第 203 轮通过数 | 第 251 轮通过数 |
+| Push onset | Round 203 passes | Round 251 passes |
 | --- | ---: | ---: |
-| 3.60 至 3.86 s（固定测试） | 42/56 | 56/56 |
-| 3.20 至 3.46 s | 34/56 | 40/56 |
-| 4.00 至 4.26 s | 35/56 | 43/56 |
-| 4.40 至 4.66 s | 37/56 | 50/56 |
+| 3.60–3.86 s (primary test) | 42/56 | 56/56 |
+| 3.20–3.46 s | 34/56 | 40/56 |
+| 4.00–4.26 s | 35/56 | 43/56 |
+| 4.40–4.66 s | 37/56 | 50/56 |
 
-第 251 轮在固定测试中最晚 7.04 秒到达，最大侧偏 8.59 cm。停车时朝向偏差峰值仍达 35.0°，直行通过标准未限制朝向。额外三个时段合计通过 133/168，仍有 35 次摔倒。
+In the primary test, round 251’s latest arrival was 7.04 s and maximum lateral drift was 8.59 cm. Heading error still peaked at 35.0° during braking. Straight-line acceptance has no heading limit. The three additional windows totaled 133/168, with 35 falls.
 
-### 稳走
+### Walk
 
-「优化前」对应原有的 2.4 Hz 交替步态。第 1 至 14 轮调整航向和侧倾反馈，第 15 至 30 轮先建立交替支撑再迈步，第 31 至 48 轮调整步频、步幅。这些轮次先用 6 秒短试验筛选，完整复测中有 9 轮摔倒。第 48 轮平地只用 13.60 秒，但 16 组轻推只通过 12 组。第 49 轮兼顾抗扰与速度，最后 3 轮优化减速与停稳。第 52 轮使用 2.9627 Hz 步态，换脚 89 次，最终位置 2.026 m。
+The baseline used the original 2.4 Hz alternating gait. Rounds 1–14 adjusted heading and roll feedback. Rounds 15–30 established alternating support before stepping forward. Rounds 31–48 varied cadence and stride. After 6-second screening trials, nine rounds fell in full retests. Round 48 took only 13.60 s on level ground but passed 12 of 16 light pushes. Round 49 balanced speed and push resistance. The last three rounds refined braking and settling. Round 52 used a 2.9627 Hz gait, switched support 89 times and finished at 2.026 m.
 
-横向位置标准差、朝向和侧倾的绝对峰值、单脚支撑比例都取第 1.6 秒后至首次到达 2 米前的数据。停车朝向峰值从到达起算，最大侧偏覆盖全程。单脚支撑要求恰好一只脚接触地面，忽略双脚同时着地或离地的帧后，支撑侧变化记为换脚。网页另保留了初版双脚蹭地的反例。换脚指标仍不能排除支撑脚滑移。
+Lateral position standard deviation, absolute peak heading error and roll, and single-support fraction use samples after 1.6 s and before the first crossing of 2 m. Peak braking heading error starts at arrival. Maximum lateral drift spans the full run. Single support means exactly one foot touches the ground. Changes of support side count after omitting frames with both feet down or airborne. This count cannot rule out stance-foot slip. The lab retains the initial two-foot dragging example.
 
-Zero 在这轮站立了 60 秒，下蹲约 12.9 mm 后起立，左转 91.7°，右转 90.2°。稳走与 Alpha 的四个网页轻推任务在第 8 秒向躯干施加 0.5 N 水平力，持续 0.1 秒，方向为世界坐标系前后左右。稳走回归测试从 8.00 到 8.32 秒每隔 20 ms 取一个施力起点，68 个组合均到达两米并停稳。受推试验中，行走和停车阶段最大的朝向偏差分别为 16.8°、14.5°。
+Zero stood for 60 s, crouched about 12.9 mm and stood up, turned left 91.7° and right 90.2°. The four viewer push tasks for walk and Alpha applied a horizontal force of 0.5 N to the torso for 0.1 s at 8 s along each world-frame direction. The walk regression tested onsets every 20 ms from 8.00 through 8.32 s. All 68 combinations reached 2 m and stopped stably. Maximum heading errors were 16.8° during walking and 14.5° during braking.
 
-### 如何判读
+### How to interpret the scores
 
-- 具体条件见 `experiments.py`。倾角超过 0.8 rad 或躯干低于 7 cm 时提前结束。停稳要求末帧倾角低于 0.1 rad，最后 0.4 秒躯干速度低于 5 cm/s。
-- 直行要求最终位置在 1.98 至 2.10 m 内，最大侧偏小于 10 cm，单脚支撑超过一半，换脚至少 12 次。转弯允许 15° 角度误差和 8 cm 位移，同时要求交替迈步。
-- 选用 Pollen Robotics 的 Alpha walking 和 stand 权重进行本地对照。步行请求 0.3 m/s，原地转向请求 ±1.5 rad/s。两个控制器有不同的转弯减速提前量。Alpha stand 只请求降低 5 mm，故不计入 10 mm 下蹲考核。结果受此处的指令、转向修正和仿真设置影响。
-- 这些是固定地面、固定初始条件的仿真结果。尚未验证传感器噪声、摩擦变化或真实硬件。
+- See [experiments.py](experiments.py) for the exact conditions. A trial ends early if tilt exceeds 0.8 rad or the torso drops below 7 cm. A stable stop requires final tilt below 0.1 rad and torso speed below 5 cm/s over the last 0.4 s.
+- Straight travel requires a final position of 1.98–2.10 m, peak lateral drift under 10 cm, single support for more than half the measured frames and at least 12 support changes. Turns allow 15° angular error and 8 cm displacement and require alternating steps.
+- The local baseline uses Pollen Robotics’ Alpha walking and stand weights. Requests are 0.3 m/s for walking and ±1.5 rad/s for turns in place. The controllers start braking at different angles. Alpha stand requests only a 5 mm drop and is excluded from the 10 mm crouch assessment. Commands, steering corrections and simulator settings affect the comparison.
+- The runs use fixed ground and initial conditions. Sensor noise, friction variation and hardware performance remain unverified. See [platform differences](CONTRIBUTING.md#platforms-and-performance) before comparing a new run.
 
-## 模型来源
+## Model sources
 
-XML 和 STL 取自 [Pollen Robotics microduck_rl 的固定版本](https://github.com/pollen-robotics/microduck_rl/tree/1e79c29c97d8b38aee9eefde77a545860ba7658e/src/mjlab_microduck/robot/microduck)，原许可见 [model/LICENSE](model/LICENSE)。仿真加载时跳过纯外观几何体，网页另行载入它们。可选权重来自 [Pollen Robotics microduck-policies](https://huggingface.co/pollen-robotics/microduck-policies)。下载时检查 SHA-256，网格和权重留在本机缓存。额外的全身碰撞、被动轮组和球体 XML 来自同一固定版本。
+The XML and STL files come from a [pinned revision of Pollen Robotics’ microduck_rl](https://github.com/pollen-robotics/microduck_rl/tree/1e79c29c97d8b38aee9eefde77a545860ba7658e/src/mjlab_microduck/robot/microduck). See [model/LICENSE](model/LICENSE) and [separate hardware terms](THIRD_PARTY.md). Simulation skips visual-only geometry. The viewer loads it separately. Optional weights come from [Pollen Robotics’ microduck-policies](https://huggingface.co/pollen-robotics/microduck-policies). Downloads are verified with SHA-256. Meshes and weights stay in the local cache. The additional full-body collision, passive wheel and ball XML files come from the same pinned revision.

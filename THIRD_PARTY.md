@@ -16,7 +16,7 @@ The [stock client](runtime/stock.c) parses local JSON with [jsmn v1.1.0](https:/
 
 ## DuckVoice
 
-Speech samples are generated with the C99 synthesizer. The public songbook uses the project’s original Duck in Orbit and single-voice settings of three historical scores. [Score references and editions](GUIDE.md#经典与原创) identify the sources for Mozart, Beethoven and Brahms. No third-party recordings are included. The Apache license does not grant rights to film or cartoon music, names, brands or optional local songbooks.
+Speech samples are generated with the C99 synthesizer. The public songbook uses the project’s original Duck in Orbit and single-voice settings of three historical scores. [Score references and editions](GUIDE.md#classics-and-originals) identify the sources for Mozart, Beethoven and Brahms. No third-party recordings are included. The Apache license does not grant rights to film or cartoon music, names, brands or optional local songbooks.
 
 ## Gallery
 
@@ -27,6 +27,6 @@ The [gallery](https://nicklelu.github.io/MicroduckZero-Lab/) shows simulated mot
 | Zero vs. Alpha, Walk and Sprint | [2 m gait trials](training_history/batches/20261230T234034763190Z-77daf784a766/end.json). The narrated comparison shows Zero walk round 52 and sprint round 251 against the same Alpha walk, with one second at rest included in each time. The close-up uses slow motion. The narration and simulated footsteps are part of the video. |
 | Running, Happy Hop, Flamingo Cycle, Mad Spin, Moonwalk and Polite Bow | [S41 enhanced routines](training_history/batches/20261231T020319503903Z-52d9767fc8ef/end.json), first unperturbed Zero replay for each routine. |
 | Ball kick, Forward roll and Get up | [Motion trials](training_history/batches/20261231T003044094854Z-26f04a49c44e/end.json), first Zero replay for each shown condition. |
-| Speech and songs | [DuckVoice samples](web/duckvoice) and [Q2 song recordings](training_history/batches/20261231T024419260811Z-ce5b6127ff79/end.json). The videos show the lab players with their C99 audio. See the [score editions](GUIDE.md#经典与原创) for the three historical melodies. |
+| Speech and songs | [DuckVoice samples](web/duckvoice) and [Q2 song recordings](training_history/batches/20261231T024419260811Z-ce5b6127ff79/end.json). The videos show the lab players with their C99 audio. See the [score editions](GUIDE.md#classics-and-originals) for the three historical melodies. |
 
 The highlights video uses excerpts from these recordings. The four full-size screenshots show the [local lab](README.md#see-your-first-hop). Each motion clip represents a single simulation trial. See [the experiment guide](GUIDE.md) for repeated trials and limitations.

@@ -43,7 +43,7 @@ Stop the recorded demo with Ctrl+C. Follow the [live setup instructions](README.
 1. Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). The initial benchmarks take time. Wait for results and a loaded duck.
 2. Connect a gamepad to the computer or use the keyboard. Keep the browser tab focused. Choose **Record gamepad · 2.5 s**. Hold W for about a second, release and wait.
 3. Use W/S for forward and backward, A/D for sideways travel, Q/E for turning. A pad uses the left stick for travel and right stick for turning. The browser records **2.5 seconds**, then runs a simulation and shows a replay. The commands never reach your physical robot.
-4. To compare the optional downloaded policies, follow [the separate Alpha setup](GUIDE.md#从新检出的仓库启动). Use `--rerun` to request a new batch if a complete local run already exists. New experiments create new archives.
+4. To compare the optional downloaded policies, follow [the separate Alpha setup](GUIDE.md#simulation-setup). Use `--rerun` to request a new batch if a complete local run already exists. New experiments create new archives.
 
 ## Speak and sing
 

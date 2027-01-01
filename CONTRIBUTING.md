@@ -26,7 +26,7 @@ For client, installer or bridge changes, run `make -C runtime all test` and `.ve
 
 - Keep the controller and voice runtime in portable C99 with fixed-size state and explicit timing. Put host I/O, training, downloads and simulation in the adapters. Keep neural reference policies out of Zero’s runtime.
 - Compare the same initial conditions, controller rate, equipment, delays and perturbations. Report speed, stability and failures together. Distinguish tuning cases, independent evaluations and hardware measurements. A three-repeat group passes only when all three pass.
-- Read [TUNING.md](TUNING.md) and [the archive guide](GUIDE.md#训练档案) before a search. Record every candidate, including failures. Append a short note about the hypothesis, ranges, results and next step. Preserve all original files, receipts and ordering. Share batch IDs. Coordinate large data submissions before opening a PR.
+- Read [TUNING.md](TUNING.md) and [the archive guide](GUIDE.md#experiment-ledger) before a search. Record every candidate, including failures. Append a short note about the hypothesis, ranges, results and next step. Preserve all original files, receipts and ordering. Share batch IDs. Coordinate large data submissions before opening a PR.
 - Provide source, edition and redistribution terms for new sound material. Test the rendered PCM. Do not put private scores or recordings in a public experiment archive.
 - Keep English and Chinese labels synchronized, including accessible names. Test controls with a keyboard and check that deep links open the intended recording.
 
