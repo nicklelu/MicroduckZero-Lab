@@ -26,11 +26,13 @@ Keep **No push** and **Run 1** selected. Under **Matched versions**, click **Pre
 
 ### Three things worth trying
 
-- Open [the motion gallery](http://127.0.0.1:8765/?lab&lang=en#routines) and choose a spin or bow. **Enhanced** and **Previous** compare two Zero versions. The earlier trials include failed attempts.
-- Open [the two-metre sprint](http://127.0.0.1:8765/?gait&lang=en). Compare the controllers at the same speed setting in the player. Change playback speed to slow down the recording, without changing measured times. Look at lateral drift and stopping as well as arrival time.
-- Open [getting up from the back](http://127.0.0.1:8765/?lab&lang=en#demo-zero-back-0). Pick one starting position and switch between the three runs. A group passes only when all three pass. Zero must stand on its first attempt. Official comparisons are local simulations using reference policies, not certification from Pollen Robotics.
+The videos open online. For the interactive comparisons, use the lab you started above.
 
-These links use the default port. A replay shows a previously saved experiment. Switching views never starts training. To change the input, start a live session below. A fresh simulation may produce different results on your computer. See the [known Linux differences](README.md#how-it-works).
+- Watch [Mad Spin](https://nicklelu.github.io/MicroduckZero-Lab/#madSpin) or [Polite Bow](https://nicklelu.github.io/MicroduckZero-Lab/#bow). In **Motion replays → Routines**, compare **Enhanced** and **Previous** to see how the motion changed. Earlier trials include failed attempts.
+- Watch [the two-metre sprint](https://nicklelu.github.io/MicroduckZero-Lab/#sprint). In **Gait**, compare the controllers at the same playback speed. Slowing a recording leaves the measured time unchanged. Look at lateral drift and stopping as well as arrival time.
+- Watch [a recovery from the back](https://nicklelu.github.io/MicroduckZero-Lab/#back). In **Motion replays**, pick one starting position and switch between the three runs. A group passes only when all three pass. Zero must stand on its first attempt. Official comparisons use reference policies in local simulations.
+
+Switching views never starts training. To change the input, start a live session below. A fresh simulation may produce different results on your computer. See the [known Linux differences](README.md#how-it-works).
 
 ## Drive with a keyboard or gamepad
 
@@ -40,14 +42,16 @@ Stop the recorded demo with Ctrl+C. Follow the [live setup instructions](README.
 .venv/bin/python watch.py --behaviors
 ```
 
-1. Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). The initial benchmarks take time. Wait for results and a loaded duck.
+1. Open the URL printed by `watch.py` and select **Motion replays**. The initial benchmarks take time. Wait for results and a loaded duck.
 2. Connect a gamepad to the computer or use the keyboard. Keep the browser tab focused. Choose **Record gamepad · 2.5 s**. Hold W for about a second, release and wait.
 3. Use W/S for forward and backward, A/D for sideways travel, Q/E for turning. A pad uses the left stick for travel and right stick for turning. The browser records **2.5 seconds**, then runs a simulation and shows a replay. The commands never reach your physical robot.
 4. To compare the optional downloaded policies, follow [the separate Alpha setup](GUIDE.md#simulation-setup). Use `--rerun` to request a new batch if a complete local run already exists. New experiments create new archives.
 
 ## Speak and sing
 
-Open [Voice](http://127.0.0.1:8765/?voice&compare&lang=en) while the lab is running. Play the emotion samples, then choose **Songs**. **Save WAV** downloads the selected audio to your computer. To hear your own line, install a C compiler named `cc`, choose **Custom**, type a short English phrase such as “Hello, little duck!” and change the mood or accent. The browser can retain audition history locally. A WAV download stays on your computer. To try the four moods without a compiler, return to [the recorded samples](http://127.0.0.1:8765/?voice&compare&lang=en).
+[Hear four moods](https://nicklelu.github.io/MicroduckZero-Lab/#voice) or [play Duck in Orbit](https://nicklelu.github.io/MicroduckZero-Lab/#orbit) online. In **Voice & songs**, choose any WAV recording and select **Save WAV** to keep a copy.
+
+In the local lab, open **Voice → Emotions** for samples or **Voice → Songs** for music. To hear your own line, install a C compiler named `cc`, choose **Custom**, type a short English phrase such as “Hello, little duck!” and change the mood or accent. The browser can retain your listening history locally.
 
 ## What is missing on hardware
 

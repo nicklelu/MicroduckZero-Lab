@@ -14,6 +14,8 @@ Microduck Zero uses C99 for control and Python with CPU MuJoCo for simulation, o
 
 ## Explore an experiment
 
+**Local lab links** in this manual use the default port `8765`. Start the lab on the same computer before opening them. To explore without a server, [watch the recordings](https://nicklelu.github.io/MicroduckZero-Lab/#highlights) or [read the gait results](#gait-results).
+
 For new simulations, complete [simulation setup](#simulation-setup) first. If the optional comparison models and full-body assets are already installed, run the following command.
 
 ```sh
@@ -22,7 +24,7 @@ For new simulations, complete [simulation setup](#simulation-setup) first. If th
 
 Open the [local lab](http://127.0.0.1:8765/?lang=en). The server listens only on the local machine. Press Ctrl+C to stop it. If complete results exist, the lab reads them at startup. **Run again** or `--rerun` starts a separate batch with the controller currently on disk.
 
-Use the language switch in the upper right to change all five views without interrupting motion or audio. The browser remembers your selection. Share an [English](http://127.0.0.1:8765/?lang=en) or [Chinese](http://127.0.0.1:8765/?lang=zh) link, such as [Happy Hop in English](http://127.0.0.1:8765/?lab&lang=en#demo-zero-happyHop-0). Archived notes, search hypotheses, exports and user input retain their original wording.
+Use the language switch in the upper right to change all five views without interrupting motion or audio. The browser remembers your selection. On the machine running the lab, open an [English](http://127.0.0.1:8765/?lang=en) or [Chinese](http://127.0.0.1:8765/?lang=zh) link, such as [Happy Hop in English](http://127.0.0.1:8765/?lab&lang=en#demo-zero-happyHop-0). Archived notes, search hypotheses, exports and user input retain their original wording.
 
 ### Compare controllers and actions
 
@@ -240,6 +242,8 @@ Espressif Xtensa GCC 14.2.0 produced 32-bit objects for the classic ESP32. Doubl
 
 ## Gait results
 
+[Watch the sprint](https://nicklelu.github.io/MicroduckZero-Lab/#sprint) · [Compare Zero and Alpha](https://nicklelu.github.io/MicroduckZero-Lab/#race) · [Inspect the recorded trials](training_history/batches/20261230T234034763190Z-77daf784a766/trials.jsonl)
+
 The reference runs used MuJoCo 3.4.0 with a 5 ms physics step and a 20 ms control cycle. All gait trials started from the model’s STAND keyframe. The clock includes 1 second of standing before startup. After arrival, roughly 2 more seconds of observation check for a stable stop.
 
 | Level ground | Time to 2 m | Lateral position SD | Peak heading error | Peak roll | Peak heading error during braking | Max lateral drift | Single support |
@@ -253,9 +257,11 @@ The reference runs used MuJoCo 3.4.0 with a 5 ms physics step and a 20 ms contro
 
 ### Sprint
 
-Rounds 53–116 increased cadence and stride and added coordinated leg extension twice per cycle. Rounds 117–177 tuned stride and foot placement in the deceleration zone for a stable stop. [Round 178](http://127.0.0.1:8765/?lang=en#round-178) retains the flat-ground time record. Rounds 179–204 introduced light pushes and selected round 203 as the comparison.
+With the [local lab](#quick-start) running, compare [round 178](http://127.0.0.1:8765/?lang=en#round-178) and [round 251](http://127.0.0.1:8765/?lang=en#round-251).
 
-Rounds 205–253 addressed forward lean and persistent yaw after a push. The current controller uses [round 251](http://127.0.0.1:8765/?lang=en#round-251). Near the finish, it gradually reduces lift and extension while increasing hip and ankle pitch feedback. It adjusts steering feedback when filtered heading error exceeds about 8.25°. The controller has no access to test direction or push onset.
+Rounds 53–116 increased cadence and stride and added coordinated leg extension twice per cycle. Rounds 117–177 tuned stride and foot placement in the deceleration zone for a stable stop. Round 178 retains the flat-ground time record. Rounds 179–204 introduced light pushes and selected round 203 as the comparison.
+
+Rounds 205–253 addressed forward lean and persistent yaw after a push. The current controller uses round 251. Near the finish, it gradually reduces lift and extension while increasing hip and ankle pitch feedback. It adjusts steering feedback when filtered heading error exceeds about 8.25°. The controller has no access to test direction or push onset.
 
 Middle-metre speed uses the time between the torso’s first crossings of 0.5 m and 1.5 m, linearly interpolated between samples. Both sprints reached 0.416 m/s, the walk 0.135 m/s and Alpha 0.132 m/s. At the viewer’s 50 Hz sampling rate both feet were airborne in 3.8% of gait frames for round 251. At the 5 ms physics step, contact data showed 34 distinct flight phases.
 

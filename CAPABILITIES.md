@@ -2,7 +2,9 @@
 
 [Official scope](#official-scope) · [Simulation results](#simulation-results) · [Supine recovery](#supine-recovery-by-attempt) · [Lateral motion](#why-velstand-barely-moves-sideways) · [Six routines](#six-routines) · [Test conditions](#test-conditions) · [Runtime interfaces](#runtime-interfaces)
 
-[Start the lab](GUIDE.md#quick-start) before opening local replay links. The [capability overview](http://127.0.0.1:8765/?lang=en#coverage) groups behavior by purpose. [Motion replays](http://127.0.0.1:8765/?lab&lang=en) preserves successful and failed trajectories for each initial condition. Select an action and a condition, then switch between Zero and the official model. Rerunning an experiment uses your local source.
+Read the tables here or [watch the highlights online](https://nicklelu.github.io/MicroduckZero-Lab/#highlights). Links to individual experiment batches and interactive replays require the [local lab](GUIDE.md#quick-start) running on this computer at port `8765`.
+
+In the local lab, the [capability overview](http://127.0.0.1:8765/?lang=en#coverage) groups behavior by purpose. [Motion replays](http://127.0.0.1:8765/?lab&lang=en) preserves successful and failed trajectories for each initial condition. Select an action and a condition, then switch between Zero and the official model. Rerunning an experiment uses your local source.
 
 ## Official scope
 

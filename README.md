@@ -88,19 +88,23 @@ Select either screenshot to see the gait measurements or motion comparison at fu
    python3 start.py
    ```
 
-3. The browser opens **Happy Hop** and plays two jumps. Drag the duck to rotate the camera. Choose **Side**, set **0.5×**, then press play to watch the landing again. If the browser stays closed, open [the hop directly](http://127.0.0.1:8765/?lab&lang=en#demo-zero-happyHop-0).
+3. The browser opens **Happy Hop** and plays two jumps. Drag the duck to rotate the camera. Choose **Side**, set **0.5×**, then press play to watch the landing again. If the browser stays closed, copy the URL printed by `start.py` into a browser on the same computer. You can also [watch Happy Hop online](https://nicklelu.github.io/MicroduckZero-Lab/#happyHop).
 
 The first launch downloads the robot meshes and Three.js, checks their hashes and caches them locally. Replays need no MuJoCo installation, API key, dedicated GPU or robot.
 
 Keep the terminal open. Press Ctrl+C there to stop. For a busy port, use `python3 start.py --port 8768` and follow the printed link. See [setup and troubleshooting](OWNERS.md) for macOS, Linux and Windows.
 
-| What to try next | What to look for |
-| --- | --- |
-| [Watch the sprint](http://127.0.0.1:8765/?gait&lang=en) | Compare **Zero sprint**, **Zero walk** and **Official Alpha**. Watch the braking phase after the duck crosses 2 m. |
-| [See a recovery](http://127.0.0.1:8765/?lab&lang=en#demo-zero-back-0) | Pick a starting tilt, switch controllers and compare all three attempts. |
-| [Hear four moods](http://127.0.0.1:8765/?voice&compare&lang=en) | Play “One more time!” with different emotions. **Custom** speech needs a local C compiler. |
-| [Play a song](http://127.0.0.1:8765/?voice&songs&lang=en) | Choose **Duck in Orbit** or one of three classics. Use **Save WAV** to keep a copy. |
-| [Check a result](http://127.0.0.1:8765/?history&lang=en) | Open a batch to inspect the conditions, measurements and saved replay. |
+### What to try next
+
+The links open in your browser with no setup. For the interactive controls in the last column, keep `python3 start.py` running.
+
+| Open online | What to look for | In the local lab |
+| --- | --- | --- |
+| [Watch the sprint](https://nicklelu.github.io/MicroduckZero-Lab/#sprint) | Zero shortens its steps as it brakes at 2 m. | In **Gait**, compare Zero sprint, Zero walk and Official Alpha. |
+| [See a recovery](https://nicklelu.github.io/MicroduckZero-Lab/#back) | The duck rolls up from its back and regains its balance. | In **Motion replays**, select **Get up from the back**, pick a tilt and compare the three runs. |
+| [Hear four moods](https://nicklelu.github.io/MicroduckZero-Lab/#voice) | “One more time!” goes from excited to curious, sad and sleepy. | In **Voice → Emotions**, change the accent and replay the same phrase. |
+| [Play a song](https://nicklelu.github.io/MicroduckZero-Lab/#orbit) | Follow each “qua” in **Duck in Orbit**. [Open the WAV](https://nicklelu.github.io/MicroduckZero-Lab/#song) to save a copy. | In **Voice → Songs**, choose a track and select **Save WAV**. |
+| [Check a result](GUIDE.md#gait-results) | Compare 2 m times, sway and braking for each gait. | In **History**, open a batch to inspect its conditions, measurements and replays. |
 
 ## Make the simulated duck respond
 
@@ -114,7 +118,7 @@ npm ci --ignore-scripts
 .venv/bin/python watch.py --behaviors
 ```
 
-Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). Wait for the first simulation to load. Choose **Record gamepad · 2.5 s**, hold **W** for one second and release it. The viewer plays back the simulated response. See [keyboard and gamepad controls](OWNERS.md#drive-with-a-keyboard-or-gamepad).
+Open the URL printed by `watch.py`, select **Motion replays** and wait for the first simulation to load. Choose **Record gamepad · 2.5 s**, hold **W** for one second and release it. The viewer plays back the simulated response. See [keyboard and gamepad controls](OWNERS.md#drive-with-a-keyboard-or-gamepad).
 
 ## How it works
 

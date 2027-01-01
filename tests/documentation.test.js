@@ -9,6 +9,16 @@ const documents = ['.', 'runtime'].flatMap(dir =>
     .map(name => new URL(dir+'/'+name, root)))
 const read = url => readFileSync(url, 'utf8')
 
+test('README and owner links work without a local lab server', () => {
+  for (const name of ['README.md', 'OWNERS.md']) {
+    const doc = new URL(name, root)
+    for (const [, href] of read(doc).matchAll(/(?:\]\(|href=["'])([^\s)"']+)/g)) {
+      const {hostname} = new URL(href, doc)
+      assert.doesNotMatch(hostname, /^(?:localhost\.?|127\..*|0\.0\.0\.0|\[::1\])$/, name+' links to '+href)
+    }
+  }
+})
+
 test('manual, owner and runtime links still resolve after heading changes', () => {
   const headings = new Map()
   for (const doc of documents) {
