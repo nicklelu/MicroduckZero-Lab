@@ -29,7 +29,7 @@ Keep **No push** and **Run 1** selected. Under **Matched versions**, click **Pre
 - Open [the two-metre sprint](http://127.0.0.1:8765/?gait&lang=en). Compare the controllers at the same speed setting in the player. Change playback speed to slow down the recording, without changing measured times. Look at lateral drift and stopping as well as arrival time.
 - Open [getting up from the back](http://127.0.0.1:8765/?lab&lang=en#demo-zero-back-0). Pick one starting position and switch between the three runs. A group passes only when all three pass. Zero must stand on its first attempt. Official comparisons are local simulations using reference policies, not certification from Pollen Robotics.
 
-These links use the default port. A replay shows a previously saved experiment. Switching views never starts training. To change the input, start a live session below.
+These links use the default port. A replay shows a previously saved experiment. Switching views never starts training. To change the input, start a live session below. A fresh simulation may produce different results on your computer. See the [known Linux differences](README.md#how-it-works).
 
 ## Drive with a keyboard or gamepad
 

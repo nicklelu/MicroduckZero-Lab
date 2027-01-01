@@ -48,7 +48,9 @@ Open [Motion replays](http://127.0.0.1:8765/?lab&lang=en). Wait for the first si
 
 <a id="冲刺"></a>
 
-In the recorded flat-ground simulation, sprint round 251 reached 2 m in **6.94 s** including a one-second start delay. It passed **56/56** pushes in the primary time window and **133/168** across three additional windows. All four were used during tuning. See [conditions, failures and trade-offs](GUIDE.md#冲刺). These measurements do not establish hardware performance.
+In the recorded flat-ground simulation on Apple silicon, sprint round 251 reached 2 m in **6.94 s** including a one-second start delay. It passed **56/56** pushes in the primary time window and **133/168** across three additional windows. All four were used during tuning. See [conditions, failures and trade-offs](GUIDE.md#冲刺). These measurements do not establish hardware performance.
+
+**Replaying and rerunning give different kinds of evidence.** The player reads the same saved poses on every computer. A new simulation can diverge across platforms. The [first Ubuntu x86-64 run](https://github.com/nicklelu/MicroduckZero-Lab/actions/runs/53128864971) reached 2 m in 6.96 s and passed 54/56 sprint pushes. Two walking pushes also failed, and peak walking yaw was 9.17° against a 6° target. Both platforms used MuJoCo 3.4.0. See [how to reproduce the comparison](CONTRIBUTING.md#platforms-and-performance).
 
 <a id="训练档案"></a>
 

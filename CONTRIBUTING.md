@@ -6,6 +6,18 @@ Bug reports, clearer owner instructions, motion experiments, voice improvements 
 2. Add a regression test that exercises the public entry point. Run `make check PYTHON=.venv/bin/python`. The optional reference policies are not required for the test suite.
 3. Explain the user-visible behavior, list what you tested and flag any hardware assumptions in the pull request. Keep PRs free of credentials, personal paths, cached meshes, downloaded policies and unlicensed content.
 
+## Platforms and performance
+
+Run `make check PYTHON=.venv/bin/python CC=clang` on either platform for the complete suite. It keeps the same gait targets everywhere. CI uses macOS ARM64 for those full reference checks. Its Ubuntu job tests a first launch without installed Python packages, verifies the archive, builds the C99 core, runs browser tests and exercises the controller, full-body tasks and voice in `tests/`. The Linux job does not certify the gait targets in `test_experiments.py`.
+
+To reproduce the [Ubuntu 24.04 x86-64 gait results](https://github.com/nicklelu/MicroduckZero-Lab/actions/runs/53128864971), run the following after setup.
+
+```sh
+CC=clang .venv/bin/python -m unittest -v test_experiments
+```
+
+The initial Ubuntu run failed sprint pushes at 3.60 s (sideL) and 3.62 s (sideR), walking pushes at 8.30 s (back) and 8.14 s (sideR), and the unperturbed walking yaw target. The exact cause of the divergence is open. Report your OS, architecture, Python, MuJoCo, NumPy and compiler versions with repeat measurements. Keep the original thresholds and saved trials intact.
+
 ## Motion and sound
 
 - Keep the controller and voice runtime in portable C99 with fixed-size state and explicit timing. Put host I/O, training, downloads and simulation in the adapters. Keep neural reference policies out of Zero’s runtime.
