@@ -1,10 +1,10 @@
 # I have a Microduck. Where do I start?
 
-To hear your own duck, follow the [Runtime installation guide](runtime/README.md). For a first look at the movements, leave the duck switched off and use the browser lab. The lab runs on your computer and sends no commands to the robot.
+To try installed running and action skills on your own duck, start with the [Runtime installation guide](runtime/README.md). For a first look at the movements, leave the duck switched off and use the browser lab. The lab runs on your computer and sends no commands to the robot.
 
 | I want to… | Start here |
 | --- | --- |
-| Install speech and songs or return to official control | [Install and remove the ARM64 preview](runtime/README.md) |
+| Try installed motions, check handback or play songs and speech | [Install and remove the ARM64 preview](runtime/README.md) |
 | Try a movement before working with hardware | [Play the recorded demo](#play-the-recorded-demo) |
 | Try my own steering input | [Drive with a keyboard or gamepad](#drive-with-a-keyboard-or-gamepad) |
 | Hear or save a duck voice | [Speak and sing](#speak-and-sing) |
@@ -51,7 +51,7 @@ Open [Voice](http://127.0.0.1:8765/?voice&compare&lang=en) while the lab is runn
 
 ## What is missing on hardware
 
-The stock duck can run the [audio client](runtime/README.md) with owner SSH and playback access. Running and actions need a [developer integration](runtime/INTEGRATION.md) inside Pollen’s robotd. The preview provides the source and an opt-in handoff mechanism. It comes without a signed daemon image, and no motion has been tested on a physical duck. Use [Pollen’s gamepad guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md) for stock driving.
+With owner SSH and local robotd access, the [stock client](runtime/README.md) can request installed timed skills. Running requires a compatible skill. The client checks for the return to idle without replacing your gait. Zero’s own native controllers need a [developer integration](runtime/INTEGRATION.md) inside Pollen’s robotd. The preview provides the source and an opt-in handoff mechanism. It comes without a signed daemon image, and no motion has been tested on a physical duck. Use [Pollen’s gamepad guide](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/pair-a-gamepad.md) for stock driving.
 
 Real deployment still needs verified calibration, odometry, timing, hardware limits and independent stopping. Keep simulation targets off the servo bus. The [ESP-IDF component](components/microduck_zero/CMakeLists.txt) is a library. This Linux ARM64 download cannot run on an ESP32.
 

@@ -12,7 +12,7 @@ Microduck Zero is independent of Pollen Robotics. The [project license](LICENSE)
 
 ## Linux ARM64 preview
 
-The [client](runtime/README.md) is built with Zig 0.14.1 and statically links musl. See [the distributed notices](runtime/RUNTIME-NOTICES.txt). Pollen’s duckctl, ALSA aplay and robotd are separate tools. The optional adapter works with a developer’s own checkout of [Pollen’s software](https://github.com/pollen-robotics/microduck/tree/40f02ee9a4d21d5dd97a4194ff83a688341cf137). The download contains no Pollen firmware.
+The [stock client](runtime/stock.c) parses local JSON with [jsmn v1.1.0](https://github.com/zserge/jsmn/blob/v1.1.0/jsmn.h), MIT, included [with its notice](runtime/jsmn.h). No stock or community policy is bundled. The [client](runtime/README.md) is built with Zig 0.14.1 and statically links musl. See [the distributed notices](runtime/RUNTIME-NOTICES.txt). Pollen’s duckctl, ALSA aplay and robotd are separate tools. The optional adapter works with a developer’s own checkout of [Pollen’s software](https://github.com/pollen-robotics/microduck/tree/40f02ee9a4d21d5dd97a4194ff83a688341cf137). The download contains no Pollen firmware.
 
 ## DuckVoice
 

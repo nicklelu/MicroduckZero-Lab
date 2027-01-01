@@ -4,9 +4,9 @@
 
 Make a simulated Microduck run, hop and recover from a fall. Give it an English phrase to say in four moods or hear it sing in “qua” syllables. The browser lab lets you slow down a landing, compare controllers and inspect each recorded attempt. The motion controller and voice synthesizer run in portable C99 without neural networks.
 
-**Already own a Microduck?** [Install Microduck Zero Runtime](runtime/README.md) to try English speech and four songs on a compatible Linux ARM64 duck. The [preview release](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.1) includes a ready-to-run client and SHA-256 checksums. Your official controls stay in place.
+**Already own a Microduck?** [Start with running and actions](runtime/README.md). The [ARM64 preview](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.2) lists the duck’s configured skills, requests one timed action and checks for the usual idle gait afterwards. Stock mode needs no developer board or signing key. Running requires a compatible installed skill. The same client sings four songs and speaks English in four moods.
 
-Physical running and actions require the [optional signed development integration](runtime/INTEGRATION.md). They are disabled by default. No physical duck has been tested yet. The browser lab below runs entirely on your computer.
+Stock mode keeps Pollen’s controller in charge. Zero’s own C99 sprint and routines still need the [separate developer integration](runtime/INTEGRATION.md) for hardware. Physical trials are pending. The browser lab below runs entirely on your computer.
 
 ## See your first hop
 
@@ -62,7 +62,7 @@ Run `make test-c` for the standalone controller and voice tests. After installin
 
 ## 中文快速开始
 
-实机用户可查看 [Zero Runtime 安装与卸载指南](runtime/README.md) 并下载 [ARM64 预览版和校验文件](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.1)。在支持 SSH 和音频播放的原厂系统上，可尝试四种情绪的英语和四首歌曲，官方控制器保持不变。跑步和动作需要授权开发机与签名版控制服务，默认关闭。尚未完成实机验证。
+实机用户可查看 [跑步与动作、恢复控制、唱歌与语音](runtime/README.md)，下载 [ARM64 预览版和校验文件](https://github.com/nicklelu/MicroduckZero-Lab/releases/tag/runtime-v0.1.0-preview.2)。原厂模式下先运行 `~/microduck-zero stock list` 查看已配置的技能。调用已有技能无需开发板或签名密钥，官方控制器始终接管，动作结束后客户端会检查是否回到静止步态。跑步需要另有适配的已安装技能。Zero 自研 C99 冲刺仍需签名开发版。尚未完成实机验证。
 
 解压项目，在包含 `start.py` 的目录运行 `python3 start.py --lang zh`。首次启动会联网下载模型网格和网页依赖，浏览器打开「开心跳跃」。也可以切到「步态实验」比较冲刺与稳走，或在「语音试听」听四种情绪。终端按 Ctrl+C 关闭。整个过程在电脑上完成，不会连接、刷写或控制实体小鸭。
 

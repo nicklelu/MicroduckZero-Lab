@@ -2,7 +2,7 @@
 
 [Owner installation](README.md) · [Pollen source reviewed](https://github.com/pollen-robotics/microduck/tree/40f02ee9a4d21d5dd97a4194ff83a688341cf137) · [CI](https://github.com/nicklelu/MicroduckZero-Lab/actions/workflows/runtime.yml)
 
-**Status** — Experimental developer integration. No physical robot has been qualified. Use the simulator for movement on a stock installation. The downloadable client cannot authorize movement or install this adapter.
+**Status** — Experimental developer integration. No physical robot has been qualified. For installed skills on a stock duck, use [stock mode](README.md#3-running-and-actions). This page covers Zero’s own native motion controller. The downloadable client cannot authorize native Zero motion or install this adapter.
 
 ## Build and check without a robot
 
@@ -72,7 +72,7 @@ Only after an integrator has independently cleared **bow** for the specific boar
 
 1. For a routine handback, press Enter in the active shell, or run `~/microduck-zero restore` in a second shell on the same duck. A normal end also releases the session. In an unsafe situation use the tested independent hardware stop.
 2. Confirm `~/microduck-zero status` reports no Zero lease and check `robotctl health`. A failed connection gives no confirmation. No saved policy or gamepad setting needs to be reset.
-3. To remove the client, follow the [owner guide](README.md#5-uninstall). To retire the adapter, have the integrator restore the verified prior official daemon using [Pollen’s rollback procedure](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/dev-push.md#the-loop). Verify the previous slot really is the intended version before rolling back. Confirm the software version, health and official controls again. Client removal and daemon replacement are separate operations.
+3. To remove the client, follow the [owner guide](README.md#6-uninstall). To retire the adapter, have the integrator restore the verified prior official daemon using [Pollen’s rollback procedure](https://github.com/pollen-robotics/microduck/blob/main/docs/robot/dev-push.md#the-loop). Verify the previous slot really is the intended version before rolling back. Confirm the software version, health and official controls again. Client removal and daemon replacement are separate operations.
 
 ## Evidence and remaining tests
 

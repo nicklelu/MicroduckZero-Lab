@@ -9,9 +9,9 @@ import subprocess
 import tempfile
 from urllib.request import urlopen
 
-VERSION = "0.1.0-preview.1"
+VERSION = "0.1.0-preview.2"
 ASSET = "microduck-zero-aarch64"
-SHA256 = "e65cd3946c12033fbbae6af15a0f768364d27ea85e7fc2e4f0566afcaf027e14"
+SHA256 = "9800c0aec39fa4d645979ac5c0e1310d4b65ccece5dc2d8fd1c15ec4823be904"
 URL = "https://github.com/nicklelu/MicroduckZero-Lab/releases/download/runtime-v" + VERSION + "/" + ASSET
 # sh -s reads only this installer. Speech, names and other user data never enter shell code.
 CHECK = """
@@ -93,7 +93,7 @@ def main():
         local.write_bytes(data)
         subprocess.run([*ctl, "scp", ASSET, ":./"+stage], cwd=folder, check=True, timeout=90)
     on_board((CHECK+PREP+ACTIVATE).replace("HASH", SHA256).replace("STAGE", stage).replace("VERSION", VERSION))
-    print("Installed ~/microduck-zero. Open duckctl ssh on the same duck, then run ~/microduck-zero doctor.")
+    print("Installed ~/microduck-zero. Open duckctl ssh on the same duck, then run ~/microduck-zero stock list.")
 
 
 if __name__ == "__main__":
