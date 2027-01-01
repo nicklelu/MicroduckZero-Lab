@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microduck Zero · Demo gallery</title>
+<meta name="description" content="Watch the Microduck Zero walking and running simulations, try eight actions, and hear the duck speak and sing.">
+<link rel="icon" href="media/cover.svg">
+<link rel="stylesheet" href="gallery.css">
+<header>
+  <a class="brand" href="#race">
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#17382e"/><path d="M8 19h8v-4a8 8 0 0 1 16 0v4h4v4H25v3c0 4-4 6-9 6S6 28 6 22v-4Z" fill="#ffd553"/><circle cx="26" cy="14" r="2.3" fill="#17382e"/></svg>
+    Microduck Zero
+  </a>
+  <span>Demo gallery</span>
+  <a class="guide" href="https://github.com/nicklelu/MicroduckZero-Lab/blob/main/runtime/README.md">Owner guide ↗</a>
+  <a href="https://github.com/nicklelu/MicroduckZero-Lab">GitHub ↗</a>
+</header>
+<main>
+  <div class="layout">
+    <section aria-label="Player">
+      <div id="stage">
+        <video controls playsinline preload="metadata" aria-label="Selected video"></video>
+        <div id="record" hidden>
+          <img src="media/cover.svg" width="460" height="460" alt="A duck in green headphones">
+          <audio controls preload="none"></audio>
+        </div>
+        <button id="start" aria-label="Play selected video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg></button>
+      </div>
+      <div class="details">
+        <div>
+          <p id="label">MuJoCo simulation · 2 m</p>
+          <h1>Zero vs. Alpha</h1>
+        </div>
+        <a id="download" href="media/race.mp4" download>Save MP4 ↓</a>
+      </div>
+      <p id="summary">Over two metres, Zero walks first, then sprints. Pollen’s Alpha walks in both trials.</p>
+      <button id="jump" hidden></button>
+      <p id="message" role="status"></p>
+      <noscript><a href="media/race.mp4">Watch the comparison</a>, <a href="media/highlights.mp4">play the highlights</a> or <a href="https://github.com/nicklelu/MicroduckZero-Lab#watch-and-listen">see the README</a> for more clips.</noscript>
+    </section>
+    <aside aria-label="Choose a recording">
+      <nav aria-label="Categories">
+        <button aria-pressed="true">Gaits</button>
+        <button aria-pressed="false">Actions</button>
+        <button aria-pressed="false">Voice &amp; songs</button>
+      </nav>
+      <div id="tracks"></div>
+    </aside>
+  </div>
+  <section class="lab">
+    <h2>Inside the simulation lab</h2>
+    <p>Open a screenshot at full size, or <a href="https://github.com/nicklelu/MicroduckZero-Lab#see-your-first-hop">run the lab locally</a> to rotate the camera and compare trials.</p>
+    <div class="screens">
+      <a href="media/gait-lab.jpg"><img src="media/gait-lab.jpg" loading="lazy" alt="Gait data next to a 2 m sprint replay">Gait</a>
+      <a href="media/motion-lab.jpg"><img src="media/motion-lab.jpg" loading="lazy" alt="Flamingo Cycle and its previous version">Motion replays</a>
+      <a href="media/voice-lab.jpg"><img src="media/voice-lab.jpg" loading="lazy" alt="Four recorded waveforms of One more time!">Voice</a>
+      <a href="media/song-lab.jpg"><img src="media/song-lab.jpg" loading="lazy" alt="The song player cued to Duck in Orbit">Songs</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Independent project · All motion footage is simulated.</span>
+  <a href="https://github.com/nicklelu/MicroduckZero-Lab/blob/main/THIRD_PARTY.md#gallery">Model and audio credits ↗</a>
+</footer>
+<script type="module" src="gallery.js"></script>
+</html>

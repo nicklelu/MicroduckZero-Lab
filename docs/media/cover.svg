@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460">
+  <title>DuckVoice Zero</title>
+  <defs>
+    <path id="star" d="M0-21 Q2-3 17 0 Q2 3 0 21 Q-2 3-17 0 Q-2-3 0-21"/>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#835522" opacity=".15"/>
+    </pattern>
+  </defs>
+  <path fill="#ffcf4b" d="M0 0h460v460H0z"/>
+  <path fill="url(#dots)" d="M0 0h460v460H0z"/>
+  <circle cx="231" cy="232" r="192" fill="#ffdf7e"/>
+  <g fill="#155442"><use href="#star" x="55" y="105"/><use href="#star" x="389" y="317"/><use href="#star" x="84" y="348"/></g>
+  <g fill="#fff9e6"><use href="#star" x="312" y="56"/><use href="#star" x="360" y="82"/><use href="#star" x="55" y="300"/></g>
+  <g stroke="#16382e" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-10 229 258)">
+      <rect x="281" y="191" width="75" height="103" rx="35" fill="#174a39" stroke-width="6"/>
+      <path d="M102 450Q123 380 186 338L306 329Q308 370 317 390L322 425H84z" fill="#fffbed" stroke-width="6"/>
+      <path d="M170 356Q180 340 202 324L300 312L310 364Q297 376 265 379Q200 383 170 356" fill="#dedec2" stroke="none"/>
+      <path d="M176 344C111 309 112 201 165 155C141 147 132 133 138 126Q150 116 176 128C158 91 181 92 201 113C210 89 226 98 227 123C299 112 338 174 336 232C335 254 322 270 324 288C335 342 241 380 176 344Z" fill="#fffbed" stroke-width="6"/>
+      <path d="M303 264Q327 265 352 270Q366 278 351 291Q330 319 301 327Q270 334 248 294Z" fill="#ee7d29" stroke-width="6"/>
+      <path d="M251 280Q271 323 300 308L348 281L284 262Z" fill="#632f24" stroke-width="5"/>
+      <path d="M281 309Q279 293 315 297L301 308Q292 315 281 309" fill="#ff9272" stroke="none"/>
+      <path d="M242 261C271 269 301 249 324 231C344 215 349 244 381 247Q405 251 389 267C374 282 336 282 297 281Q267 281 253 273" fill="#ff9233" stroke-width="6"/>
+      <path d="M328 247l6-3" fill="none" stroke-width="5"/>
+      <ellipse cx="278" cy="209" rx="13" ry="19" fill="#17372e" stroke="none"/>
+      <circle cx="282" cy="202" r="4" fill="#fffbed" stroke="none"/>
+      <path d="M262 176q10-9 22-3" fill="none" stroke-width="5"/>
+      <ellipse cx="238" cy="250" rx="16" ry="8" fill="#ffb291" stroke="none"/>
+      <path d="M114 250C91 38 317 16 334 182" fill="none" stroke-width="28"/>
+      <path d="M114 250C91 38 317 16 334 182" fill="none" stroke="#237354" stroke-width="17"/>
+      <path d="M135 144Q165 88 234 89" fill="none" stroke="#81c698" stroke-width="5"/>
+      <rect x="124" y="177" width="82" height="131" rx="39" fill="#174a39" stroke-width="6"/>
+      <rect x="95" y="184" width="87" height="119" rx="39" fill="#2a885e" stroke-width="6"/>
+      <rect x="82" y="190" width="72" height="106" rx="35" fill="#227454" stroke-width="6"/>
+      <path d="M96 228q0-19 17-24" fill="none" stroke="#89d0a3" stroke-width="6"/>
+      <g stroke="#ffdb62" stroke-width="5"><path d="M107 240v9m10-19v29m10-23v17"/></g>
+      <path d="M365 206l18-11m-9 28 21-2m-41-33 9-19" fill="none" stroke-width="7"/>
+    </g>
+  </g>
+  <path d="M72 460Q103 411 155 407Q194 415 231 409Q279 405 318 379L336 397L368 421L398 460" fill="#227454" stroke="#16382e" stroke-width="6"/>
+  <path d="M139 409Q185 451 269 423Q312 410 331 393" fill="none" stroke="#16382e" stroke-width="6"/>
+  <path d="M145 411q48 30 122 5q35-11 59-31" fill="none" stroke="#ffe485" stroke-width="7"/>
+  <path d="M128 319C112 354 119 373 134 394S150 437 136 464" fill="none" stroke="#16382e" stroke-width="8"/>
+</svg>

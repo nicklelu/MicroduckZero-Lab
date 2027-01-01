@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00.160 --> 00:03.620
+Can plain C keep up with a neural network?
+
+00:04.100 --> 00:06.440
+That's our Microduck Zero on the left,
+
+00:06.480 --> 00:08.960
+and the official Alpha walk on the right.
+
+00:09.100 --> 00:12.250
+Zero walks using only C code.
+No neural network.
+
+00:12.480 --> 00:16.060
+Sine and cosine waves tell each leg
+when to lift and swing.
+
+00:16.280 --> 00:20.780
+Fifty times a second, Zero checks its tilt
+and adjusts its hips and ankles.
+
+00:21.040 --> 00:25.020
+Over two meters, Alpha wins
+by just 40 milliseconds.
+
+00:25.630 --> 00:29.180
+Now, let's run Zero
+against that same Alpha walk.
+
+00:29.540 --> 00:32.110
+Zero takes longer, quicker strides.
+
+00:32.570 --> 00:35.320
+It crosses in 6.94 seconds.
+
+00:35.530 --> 00:38.030
+Alpha's covered just 70 centimeters.
+
+00:38.230 --> 00:40.430
+Watch Zero push off in slow motion.
+
+00:40.540 --> 00:42.060
+Both feet leave the ground.
+
+00:42.580 --> 00:46.180
+Alpha finishes its walk in 16.82 seconds.
+
+00:46.380 --> 00:49.770
+That's nearly ten seconds
+between the run and the walk.
